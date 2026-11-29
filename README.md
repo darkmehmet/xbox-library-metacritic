@@ -14,6 +14,12 @@
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2fd16b">
 </p>
 
+<p align="center">
+  <a href="https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.3.1.zip"><img alt="Download v3.3.1" src="https://img.shields.io/badge/Download-v3.3.1%20(ZIP)-22b45a?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+</p>
+
+<p align="center"><sub><a href="#installation">How to install</a> · <a href="https://github.com/darkmehmet/xbox-library-metacritic/releases/tag/v3.3.1">Release notes</a></sub></p>
+
 <p align="center"><i>Türkçe için: <a href="README.tr.md">README.tr.md</a></i></p>
 
 ![Overview](docs/screenshots/overview.png)
@@ -99,9 +105,9 @@ The page also has:
 
 The extension isn't on the Chrome Web Store, so you load it unpacked:
 
-1. **Download** this repository: **Code → Download ZIP**, then unzip it. You can also `git clone` it.
+1. **[Download v3.3.1 (ZIP)](https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.3.1.zip)** and unzip it. You get a folder named `xbox-library-metacritic-3.3.1`. You can also `git clone` the repository.
 2. Open `chrome://extensions` in Chrome (Edge, Brave and other Chromium browsers work too) and turn on **Developer mode**.
-3. Click **Load unpacked** and select the folder that contains `manifest.json`.
+3. Click **Load unpacked** and select the unzipped folder (the one that contains `manifest.json`).
 4. Click the extension's toolbar icon. The app opens in its own window, in English; switch to Turkish with **EN / TR** at the top.
 
 **Updating:** replace the folder's contents (keep the same folder path) and press ⟳ on the extension card in `chrome://extensions`. Don't remove the extension, because that deletes its local data. Use **⋯ → Download backup** first if you're unsure.

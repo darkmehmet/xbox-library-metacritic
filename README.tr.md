@@ -4,6 +4,10 @@
 
 *[English: README.md](README.md)*
 
+<p align="center">
+  <a href="https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.3.1.zip"><img alt="İndir v3.3.1" src="https://img.shields.io/badge/%C4%B0ndir-v3.3.1%20(ZIP)-22b45a?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+</p>
+
 Bu Chrome eklentisi **Xbox kütüphanenizi** getirir: satın aldığınız her oyunu ve oynadığınız Game Pass ile ücretsiz oyunları. Her oyuna **Metacritic kullanıcı puanını ve Metascore'u**, **HowLongToBeat sürelerini** ve **kendi oynama sürenizle başarımlarınızı** ekler. Kütüphaneyi bunlara göre sıralayıp süzebilir, inceleyebilirsiniz. Ayrıca ne tür bir oyuncu olduğunuzu eğlenceli şekilde analiz eden bir **İstatistikler** sayfası var.
 
 Her şey tarayıcınızda çalışır. Sunucu, ek hesap ya da API anahtarı gerekmez.
@@ -13,9 +17,9 @@ Her şey tarayıcınızda çalışır. Sunucu, ek hesap ya da API anahtarı gere
 <sub>Ekran görüntüleri 464 oyunluk gerçek bir kütüphaneden alındı. Burada kapak resimleri yerine renkli yer tutucular var; uygulamada gerçek Xbox kapakları görünür.</sub>
 
 ## Kurulum
-1. Depoyu indirin (yeşil **Code** → **Download ZIP**) ve bir klasöre açın.
+1. **[v3.3.1 sürümünü indirin (ZIP)](https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.3.1.zip)** ve zip dosyasını açın. İçinden `xbox-library-metacritic-3.3.1` adlı bir klasör çıkar.
 2. Chrome'da `chrome://extensions` sayfasını açın ve sağ üstten **Geliştirici modu**nu açın.
-3. **Paketlenmemiş öğe yükle** düğmesine basın ve içinde `manifest.json` olan klasörü seçin.
+3. **Paketlenmemiş öğe yükle** düğmesine basın ve zip'ten çıkan klasörü (içinde `manifest.json` olan) seçin.
 4. Araç çubuğundaki eklenti simgesine tıklayın. Uygulama kendi penceresinde açılır.
 5. Uygulama İngilizce açılır. Sağ üstteki **EN / TR** düğmesiyle Türkçeye geçebilirsiniz; seçiminiz hatırlanır.
 
