@@ -1,0 +1,96 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://www.metacritic.com/"
+        },
+        {
+          "header": "origin",
+          "operation": "set",
+          "value": "https://www.metacritic.com"
+        }
+      ]
+    },
+    "condition": {
+      "requestDomains": [
+        "backend.metacritic.com"
+      ],
+      "excludedInitiatorDomains": [
+        "metacritic.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://play.xbox.com/"
+        },
+        {
+          "header": "origin",
+          "operation": "set",
+          "value": "https://play.xbox.com"
+        }
+      ]
+    },
+    "condition": {
+      "requestDomains": [
+        "titlehub.xboxlive.com",
+        "collections.mp.microsoft.com",
+        "displaycatalog.mp.microsoft.com",
+        "userstats.xboxlive.com"
+      ],
+      "excludedInitiatorDomains": [
+        "xbox.com",
+        "microsoft.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "modifyHeaders",
+      "requestHeaders": [
+        {
+          "header": "referer",
+          "operation": "set",
+          "value": "https://howlongtobeat.com/"
+        },
+        {
+          "header": "origin",
+          "operation": "set",
+          "value": "https://howlongtobeat.com"
+        }
+      ]
+    },
+    "condition": {
+      "requestDomains": [
+        "howlongtobeat.com"
+      ],
+      "excludedInitiatorDomains": [
+        "howlongtobeat.com"
+      ],
+      "resourceTypes": [
+        "xmlhttprequest"
+      ]
+    }
+  }
+]

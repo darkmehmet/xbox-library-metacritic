@@ -1,0 +1,58 @@
+# Changelog
+
+## 3.3.0
+- Fix: Metacritic sends a user score of 0 until a game has enough ratings, so 0 now shows as **tbd** instead of 0.0. Existing data is cleaned on start.
+- Fix: placeholder release years from Metacritic (e.g. 2097, or next year for undated games) are ignored, and the real release date is used instead.
+- Possibly wrong matches (≈) no longer win year- or length-based awards.
+- Games without a cover get **coloured placeholders** with their initials.
+- New screenshots, a social preview image and a rewritten README.
+
+## 3.2.0
+- **New icon**: a neon controller with a bar chart and a glowing star on a dark squircle, plus a dedicated 16 px version.
+- Fix: games nobody has rated showed a user score or Metascore of **0** (for example Clue and Asphalt Legends), which skewed charts, awards and averages. They now count as "no score", and existing data is cleaned on start.
+- **Suspicious match hint**: when a modern store game is matched to a very old Metacritic page (e.g. "Call of Duty®" → the 2003 original), the list and the details panel suggest fixing the match.
+- Game of the day falls back to **"Worth a replay"** when you've played every well-rated game.
+- Details panel: the played button shows the current state ("✓ Played"), and the rating row no longer overflows.
+- Stats: achievement % is no longer named as the "best predictor" of playtime (it's a result of it), and the layout fills gaps when a section is skipped.
+
+## 3.1.0
+- **New logo**: a game controller holding a bar chart and a score star (toolbar icon, window icon and Windows shortcut icon).
+- **Home strip** above the list:
+  - a greeting that depends on the time of day;
+  - **Game of the day**, a new pick every day, with the reason it was picked;
+  - a **monthly goal** with a progress ring and confetti when you hit it;
+  - **Did you know?** fun facts;
+  - **On this day**, showing games you bought on this date in earlier years.
+  - It can be collapsed.
+- "What should I play?" spins like a **slot machine** before revealing the pick.
+- Confetti and a toast when you mark a game as played.
+- Keyboard shortcuts: **R** for what to play, **S** for stats, **/** for search.
+
+## 3.0.0
+- **English / Turkish** interface with a language switch (English by default).
+- **Game details panel**: scores, your playtime against HowLongToBeat, achievements, dates, similar games, your own 1–10 rating and a private note.
+- Stats: new **"Your ratings vs the crowd"** section and a "Your number one" award; every game name opens its details.
+- **Genre filter**, sort by your rating and by purchase date, and a "Clear filters" button.
+- "What should I play?" **moods**: short, long adventure, hidden gem, classic.
+- **Backup / restore** to JSON (the Xbox token is never included).
+- "Remove" became **Hide**: hidden games stay out of Xbox refreshes, with undo and "show all again".
+- Fix: Metacritic genres and release dates are now saved (existing entries are refreshed once).
+- Fix: closing the Xbox tab during sign-in no longer leaves the app waiting for four minutes.
+- CSV export follows the language (English: comma and decimal point).
+- Unit tests for `lib.js`, an English README, MIT license.
+
+## 2.5.0
+- The Stats tab: player type, report card, fun facts, funnel, backlog calculator, players vs critics, awards, correlations and more.
+- Achievement counts and Gamerscore are read from Xbox.
+
+## 2.4.0
+- User score filter (6+ / 7+ / 8+ / 9+).
+
+## 2.3.0
+- Opens in its own window that remembers its size; Windows desktop shortcut script.
+
+## 2.2.0
+- Minimum length filter (main + extras: 10+ … 100+ hours).
+
+## Earlier
+- Reads the library straight from the xbox.com session (no third-party service), includes games you own but never launched, HowLongToBeat lengths with a rate-limited queue, release years, your Xbox playtime, played / not played marks, a play-later list, grid view, "What should I play?" and caching.

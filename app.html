@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Xbox Library × Metacritic</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img class="logo" src="icons/logo.svg" alt="" aria-hidden="true">
+      <div>
+        <h1 data-tr="Xbox Kütüphanem">Xbox Library</h1>
+        <p class="sub"><span id="account">No account connected</span></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnFetch" class="btn primary" title="Re-fetches every game's Metacritic scores and HowLongToBeat times" data-tr-title="Tüm oyunların Metacritic puanlarını ve HowLongToBeat sürelerini baştan çeker">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" /></svg><span data-tr="Puanları yenile">Refresh scores</span></button>
+      <button id="btnXbox" class="btn" title="Reloads your game list and playtime from Xbox; scores for new games are fetched automatically" data-tr-title="Xbox'tan oyun listesini ve oynama sürelerini yeniden alır; yeni oyunların puanları kendiliğinden gelir">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg><span data-tr="Xbox'tan yenile">Refresh from Xbox</span></button>
+      <button id="btnStop" class="btn ghost hidden"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg><span data-tr="Durdur">Stop</span></button>
+      <div class="seg lang" id="langSeg" title="Language / Dil">
+        <button data-lang="en">EN</button><button data-lang="tr">TR</button>
+      </div>
+      <div class="more">
+        <button id="btnMore" class="btn icon ghost" title="More" data-tr-title="Diğer"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+        <div id="moreMenu" class="menu hidden">
+          <button id="btnPrefs" data-tr="Ayarlar">Settings</button>
+          <button id="btnSettings" data-tr="Xbox bağlantısı / liste yapıştır">Xbox connection / paste a list</button>
+          <hr>
+          <button id="btnCsv" data-tr="CSV olarak indir">Download as CSV</button>
+          <button id="btnBackup" data-tr="Yedek indir (işaretler, notlar, puanlar)">Download backup (marks, notes, scores)</button>
+          <button id="btnRestore" data-tr="Yedekten geri yükle…">Restore from backup…</button>
+          <hr>
+          <button id="btnClear" data-tr="Oyun listesini temizle">Clear game list</button>
+          <button id="btnReset" class="danger" data-tr="Tüm verileri sıfırla…">Reset all data…</button>
+        </div>
+        <input type="file" id="restoreFile" accept="application/json,.json" class="hidden">
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="progressWrap" class="progress hidden"><div id="progressBar"></div><span id="progressText"></span></div>
+    <p id="ctrlMsg" class="msg"></p>
+
+    <section id="setup" class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="xbox" data-tr="Xbox hesabı">Xbox account</button>
+        <button class="tab" data-tab="manual" data-tr="Liste yapıştır">Paste a list</button>
+      </div>
+      <div class="tabpane" data-pane="xbox">
+        <ol class="steps">
+          <li data-tr="Aşağıdaki düğmeye basın. Yeni sekmede <b>play.xbox.com</b> açılır.">Press the button below. <b>play.xbox.com</b> opens in a new tab.</li>
+          <li data-tr="Orada Microsoft hesabınızla <b>oturum açık</b> olsun (açık değilse giriş yapın).">Make sure you are <b>signed in</b> with your Microsoft account there (sign in if you aren't).</li>
+          <li data-tr="Eklenti oturumu kendiliğinden fark eder, listeyi alır ve buraya döner.">The extension detects the session, loads your library and comes back here.</li>
+        </ol>
+        <div class="row">
+          <button id="btnConnect" class="btn primary" data-tr="Xbox ile bağlan">Connect with Xbox</button>
+        </div>
+        <p class="hint" data-tr="Ek bir hesap ya da anahtar gerekmez; eklenti xbox.com'daki oturumunuzu kullanır ve verileri yalnızca bu tarayıcıda saklar.">No extra account or API key needed. The extension uses your xbox.com session and keeps everything in this browser only.</p>
+      </div>
+      <div class="tabpane hidden" data-pane="manual">
+        <p class="hint" data-tr="Her satıra bir oyun adı yazın veya yapıştırın.">Type or paste one game title per line.</p>
+        <textarea id="manualList" rows="7" placeholder="Forza Horizon 5&#10;Halo Infinite&#10;Hades II"></textarea>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="manualAppend"> <span data-tr="Mevcut listeye ekle">Add to the current list</span></label>
+          <button id="btnManual" class="btn primary" data-tr="Listeyi yükle">Load list</button>
+        </div>
+      </div>
+      <p id="setupMsg" class="msg"></p>
+    </section>
+
+    <section id="home" class="home hidden"></section>
+
+    <section class="stats-row" id="statCards">
+      <div class="stat"><span class="k" data-tr="Oyun">Games</span><b id="stGames">–</b><span class="s" id="stGamesSub"></span></div>
+      <div class="stat accent"><span class="k" data-tr="Toplam oynama sürem">My total playtime</span><b id="stPlay">–</b><span class="s" id="stPlaySub"></span></div>
+      <button class="stat clickable" data-view="played"><span class="k" data-tr="Oynadıklarım">Played</span><b id="stPlayed">–</b><span class="s" id="stPlayedSub"></span></button>
+      <button class="stat clickable" data-view="unplayed"><span class="k" data-tr="Oynamadıklarım">Not played</span><b id="stUnplayed">–</b><span class="s" id="stUnplayedSub"></span></button>
+      <button class="stat clickable heart" data-view="later"><span class="k" data-tr="Sonra oynayacaklarım">Play later</span><b id="stLater">–</b><span class="s" data-tr="listeyi aç">open list</span></button>
+    </section>
+
+    <section class="bar">
+      <nav id="views" class="seg">
+        <button data-view="all" id="vAll">All games</button>
+        <button data-view="played" id="vPlayed">Played</button>
+        <button data-view="unplayed" id="vUnplayed">Not played</button>
+        <button data-view="later" id="vLater">Play later</button>
+        <button data-view="stats" id="vStats"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 19V11m7 8V5m7 14v-6"/></svg><span data-tr="İstatistikler">Stats</span></button>
+      </nav>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="q" type="search" placeholder="Search games…" data-tr-ph="Oyun ara…">
+      </div>
+      <button id="btnPick" class="btn" title="A random pick from the current list, favouring well-rated games" data-tr-title="Şu anki listeden, puanı yüksek oyunları öne çıkararak rastgele bir öneri"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg><span data-tr="Ne oynasam?">What should I play?</span></button>
+      <span class="spacer"></span>
+      <label class="sortsel"><span data-tr="Sırala">Sort</span>
+        <select id="sortSel">
+          <option value="user" data-tr="Kullanıcı puanı">User score</option>
+          <option value="meta" data-tr="Metascore">Metascore</option>
+          <option value="mine_rating" data-tr="Benim puanım">My rating</option>
+          <option value="userCount" data-tr="Oy sayısı">Number of votes</option>
+          <option value="hltb" data-tr="Süre (ana + ekstra)">Length (main + extras)</option>
+          <option value="year" data-tr="Çıkış yılı">Release year</option>
+          <option value="mine" data-tr="Oynama sürem">My playtime</option>
+          <option value="lastPlayed" data-tr="Son oynama">Last played</option>
+          <option value="acquired" data-tr="Satın alma tarihi">Purchase date</option>
+          <option value="name" data-tr="Ad">Title</option>
+        </select>
+        <button id="sortDir" class="btn icon ghost" title="Sort direction" data-tr-title="Sıra yönü"><svg viewBox="0 0 24 24"><path d="M8 5v14m0 0-3-3m3 3 3-3M16 19V5m0 0-3 3m3-3 3 3"/></svg></button>
+      </label>
+      <div class="seg icons" id="layout">
+        <button data-layout="list" title="List" data-tr-title="Liste"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button data-layout="grid" title="Grid" data-tr-title="Izgara"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+      </div>
+    </section>
+
+    <section class="filters">
+      <select id="device">
+        <option value="" data-tr="Tüm cihazlar">All devices</option>
+        <option value="XboxSeries">Xbox Series</option>
+        <option value="XboxOne">Xbox One</option>
+        <option value="PC">PC</option>
+        <option value="Xbox360">Xbox 360</option>
+      </select>
+      <select id="ownership" title="Ownership" data-tr-title="Sahiplik">
+        <option value="" data-tr="Satın aldıklarım + Game Pass">Purchased + Game Pass</option>
+        <option value="owned" data-tr="Sadece satın aldıklarım">Purchased only</option>
+        <option value="notowned" data-tr="Sadece Game Pass / ücretsiz">Game Pass / free only</option>
+      </select>
+      <select id="genre" title="Genre (Metacritic)" data-tr-title="Tür (Metacritic)">
+        <option value="" data-tr="Tüm türler">All genres</option>
+      </select>
+      <select id="minUser" title="Metacritic user score" data-tr-title="Metacritic kullanıcı puanı">
+        <option value="0" data-tr="Puan: hepsi">Score: any</option>
+        <option value="6" data-tr="6+ puan">6+ score</option>
+        <option value="7" data-tr="7+ puan">7+ score</option>
+        <option value="8" data-tr="8+ puan">8+ score</option>
+        <option value="9" data-tr="9+ puan">9+ score</option>
+      </select>
+      <label class="chip"><input type="checkbox" id="min100"><span data-tr="100+ oylu">100+ votes</span></label>
+      <label class="chip"><input type="checkbox" id="hideNoScore"><span data-tr="Puanı olanlar">Has a score</span></label>
+      <label class="chip"><input type="checkbox" id="gpOnly"><span>Game Pass</span></label>
+      <label class="chip"><input type="checkbox" id="hideApps" checked><span data-tr="Uygulamaları gizle">Hide apps</span></label>
+      <select id="minHours" title="Main + extras length (HowLongToBeat)" data-tr-title="Ana + ekstra süresi (HowLongToBeat)">
+        <option value="0" data-tr="Süre: hepsi">Length: any</option>
+        <option value="10" data-tr="10+ saat">10+ hours</option>
+        <option value="20" data-tr="20+ saat">20+ hours</option>
+        <option value="40" data-tr="40+ saat">40+ hours</option>
+        <option value="60" data-tr="60+ saat">60+ hours</option>
+        <option value="100" data-tr="100+ saat">100+ hours</option>
+      </select>
+      <label class="chip num"><span data-tr="En çok">At most</span> <input id="maxHours" type="number" min="0" step="5" value="0"> <span data-tr="saat">hours</span></label>
+      <button id="btnResetFilters" class="btn ghost sm hidden" data-tr="Filtreleri temizle">Clear filters</button>
+      <span class="spacer"></span>
+      <span id="stats" class="stats"></span>
+    </section>
+
+    <main id="listView" class="panel tablewrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th class="c-img"></th>
+            <th data-sort="name" data-tr="Oyun">Game</th>
+            <th data-sort="user" class="num" data-tr="Kullanıcı">User</th>
+            <th data-sort="userCount" class="num" data-tr="Oy">Votes</th>
+            <th data-sort="meta" class="num">Metascore</th>
+            <th data-sort="year" class="num" data-tr="Yıl">Year</th>
+            <th data-sort="hltb" class="num" title="HowLongToBeat times (hours). Hover to see the main story time." data-tr-title="HowLongToBeat süreleri (saat). Üzerine gelince ana hikâye süresi görünür." data-tr="Süre <small>ana+ekstra · %100</small>">Length <small>main+extras · 100%</small></th>
+            <th data-sort="mine" class="num" data-tr="Sen">You</th>
+            <th class="c-act"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </main>
+    <main id="gridView" class="grid hidden"></main>
+    <main id="statsView" class="hidden"></main>
+    <p id="empty" class="empty hidden"></p>
+
+    <footer class="foot">
+      <span id="syncInfo"></span><br>
+      <span data-tr="Puanlar metacritic.com'dan, süreler howlongtobeat.com'dan, oynama süreleri Xbox'tan alınır ve yalnızca bu tarayıcıda saklanır.">Scores come from metacritic.com, lengths from howlongtobeat.com and playtime from Xbox. Everything is stored only in this browser.</span><br>
+      <span class="muted" data-tr="Microsoft, Xbox, Metacritic ya da HowLongToBeat ile bağlantısı olmayan, gayriresmî bir açık kaynak projedir.">Unofficial open-source project, not affiliated with Microsoft, Xbox, Metacritic or HowLongToBeat.</span>
+    </footer>
+  </div>
+
+  <!-- game detail panel -->
+  <div id="drawerBg" class="drawer-bg hidden"></div>
+  <aside id="drawer" class="drawer hidden" aria-hidden="true"></aside>
+  <div id="toasts" class="toasts"></div>
+
+  <div id="rowMenu" class="menu floating hidden" role="menu"></div>
+  <div id="tip" class="tip hidden"></div>
+
+  <dialog id="fixDlg">
+    <form method="dialog">
+      <h3 data-tr="Metacritic eşleşmesini düzelt">Fix the Metacritic match</h3>
+      <p class="hint" id="fixName"></p>
+      <input id="fixInput" type="text" placeholder="Metacritic URL or slug (e.g. forza-horizon-5)" data-tr-ph="Metacritic adresi veya slug (ör. forza-horizon-5)">
+      <div class="row end">
+        <button value="auto" class="btn ghost" data-tr="Otomatiğe dön">Back to automatic</button>
+        <span class="spacer"></span>
+        <button value="cancel" class="btn ghost" data-tr="Vazgeç">Cancel</button>
+        <button value="save" class="btn primary" data-tr="Kaydet">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="prefsDlg">
+    <form method="dialog">
+      <h3 data-tr="Ayarlar">Settings</h3>
+      <label class="switch"><input type="checkbox" id="setRule"><span></span> <em data-tr="Az oynadığım oyunları “oynadım” sayma">Don't count barely played games as “played”</em></label>
+      <div class="rule" id="ruleBox">
+        <span data-tr="Bir oyun şu durumda oynanmış sayılsın: en az">Count a game as played if I played at least</span>
+        <input id="setHours" type="number" min="0" step="0.5"> <span data-tr="saat oynamışsam <b>ya da</b> başarımların en az">hours <b>or</b> unlocked at least</span>
+        <input id="setPct" type="number" min="0" max="100" step="1"> <span data-tr="% kadarını açmışsam.">% of its achievements.</span>
+      </div>
+      <p class="hint" data-tr="Xbox bazı oyunlarda oynama süresini vermiyor; bu yüzden iki koşuldan biri yeterli. Kapalıysa Xbox'ta bir kez açılmış her oyun “oynadım” sayılır. ⋯ menüsünden verdiğiniz “oynadım / oynamadım” işaretleri her zaman bu kuralın önüne geçer.">Xbox doesn't report playtime for some games, so either condition is enough. When off, every game you've launched once counts as played. Marks you set from the ⋯ menu always override this rule.</p>
+      <div class="pref-row">
+        <span data-tr="Dil">Language</span>
+        <select id="setLang"><option value="en">English</option><option value="tr">Türkçe</option></select>
+      </div>
+      <div class="pref-row" id="hiddenRow">
+        <span id="hiddenText"></span>
+        <button type="button" id="btnUnhide" class="btn ghost sm" data-tr="Hepsini geri getir">Show all again</button>
+      </div>
+      <div class="row end">
+        <span class="spacer"></span>
+        <button value="cancel" class="btn ghost" data-tr="Vazgeç">Cancel</button>
+        <button value="save" class="btn primary" data-tr="Kaydet">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="askDlg">
+    <form method="dialog">
+      <h3 id="askTitle"></h3>
+      <p id="askText" class="asktext"></p>
+      <div class="row end">
+        <span class="spacer"></span>
+        <button value="cancel" class="btn ghost" data-tr="Vazgeç">Cancel</button>
+        <button value="ok" id="askOk" class="btn primary"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="pickDlg" class="pick">
+    <form method="dialog">
+      <div class="moods" id="moods">
+        <button type="button" data-mood="any" data-tr="🎲 Fark etmez">🎲 Anything</button>
+        <button type="button" data-mood="short" data-tr="⚡ Kısa bir şey">⚡ Something short</button>
+        <button type="button" data-mood="long" data-tr="🏔️ Uzun macera">🏔️ A long adventure</button>
+        <button type="button" data-mood="gem" data-tr="💎 Gizli cevher">💎 Hidden gem</button>
+        <button type="button" data-mood="classic" data-tr="📼 Klasik">📼 A classic</button>
+      </div>
+      <div id="pickBody"></div>
+      <div class="row end">
+        <button value="close" class="btn ghost" data-tr="Kapat">Close</button>
+        <span class="spacer"></span>
+        <button value="detail" class="btn ghost" data-tr="Ayrıntılar">Details</button>
+        <button value="later" id="pickLater" class="btn"></button>
+        <button value="again" class="btn primary" data-tr="Başka öner">Another one</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="i18n.js"></script>
+  <script src="lib.js"></script>
+  <script src="app.js"></script>
+  <script src="stats.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>

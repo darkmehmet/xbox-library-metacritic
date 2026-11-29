@@ -1,0 +1,203 @@
+<p align="center"><img src="docs/logo.svg" width="112" alt="Xbox Library × Metacritic logo"></p>
+
+<h1 align="center">Xbox Library × Metacritic</h1>
+
+<p align="center">
+  <b>Your whole Xbox library, with Metacritic user scores, HowLongToBeat lengths, your own playtime, and a stats page about the kind of player you are.</b><br>
+  A Chrome extension that runs entirely in your browser. No server, no account, no API key.
+</p>
+
+<p align="center">
+  <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-2fd16b?logo=googlechrome&logoColor=white">
+  <img alt="No build step" src="https://img.shields.io/badge/build-none-2fd16b">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20TR-2fd16b">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2fd16b">
+</p>
+
+<p align="center"><i>Türkçe için: <a href="README.tr.md">README.tr.md</a></i></p>
+
+![Overview](docs/screenshots/overview.png)
+
+<sub>Screenshots show a real library of 464 games. Cover art is replaced by coloured placeholders here; in the app you see the real Xbox covers.</sub>
+
+## Why?
+
+The Xbox app tells you what you own, but not which games are worth your evening. Some questions it can't answer:
+- Which of the 300 games in my backlog are actually good?
+- What can I finish in a weekend?
+- Do I play what critics love, or what players love?
+- How many years would it take me to clear my backlog?
+
+This extension combines the Xbox data you already have (your library, playtime and achievements) with Metacritic and HowLongToBeat, and lets you answer all of that in a few clicks.
+
+## Features
+
+### 📚 Your library, scored and timed
+- **Every game you own** on the Microsoft Store, even the ones you never launched.
+- **Game Pass and free-to-play games** you've played. Demos, betas and add-ons are filtered out, and duplicate editions are merged.
+- For each game:
+  - **Metacritic user score**, number of ratings, Metascore, release year and genre;
+  - **HowLongToBeat** main story, main + extras and completionist times;
+  - **your Xbox playtime**, last session, achievement progress and Gamerscore.
+- **Sort** by any of them, plus your own rating and purchase date.
+- **Filter** by device, ownership, genre, score (6+ … 9+), number of ratings and length (10+ … 100+ hours, or at most N hours).
+- Tabs for **Played**, **Not played** and a **Play later** list. You decide what counts as "played" (for example 2 hours or 1% of achievements), and manual marks always win.
+
+![List view](docs/screenshots/list.png)
+
+### 🔎 Game details
+Click any game to open its details:
+- its scores, with a bar comparing **your playtime with HowLongToBeat**;
+- achievements, purchase and last-played dates;
+- similar games in your library;
+- your own **1–10 rating** and a private **note**.
+
+<p align="center"><img src="docs/screenshots/details.png" width="85%" alt="Details panel"></p>
+
+### 🏠 A home screen that nudges you to play
+- A **game of the day** from your unplayed, well-rated games, with the reason it was picked ("It's been waiting in your library for 7 years").
+- A **monthly goal** with a progress ring and confetti when you hit it.
+- **Did you know?** facts about your library.
+- **On this day**: games you bought on this date in earlier years.
+- **What should I play?** spins like a slot machine, and you can set the mood: something short, a long adventure, a hidden gem or a classic.
+
+<p align="center"><img src="docs/screenshots/pick.png" width="85%" alt="What should I play?"></p>
+
+### 📊 Stats: what kind of player are you?
+A whole page of analysis built from your own data:
+
+| | |
+|---|---|
+| **Player type and level.** 13 archetypes (*Hoarding Dragon*, *Completionist*, *Cult Hunter*, *Critic's Friend*…) | **Report card** with grades for taste, finishing, backlog discipline, variety and patience |
+| ![Stats](docs/screenshots/stats.png) | ![Report card](docs/screenshots/stats-report-card.png) |
+| **Players vs critics.** Every game on one chart, plus the titles where they disagree most | **Your ratings vs the crowd.** How generous or harsh you are, and where your taste differs |
+| ![Players vs critics](docs/screenshots/stats-players-vs-critics.png) | ![Your ratings](docs/screenshots/stats-your-ratings.png) |
+| **14 library awards.** *Life consumer*, *Guilty pleasure*, *Everyone loves it but you*, *Hidden gem*… | **Relationships.** Spearman correlations between score, length, release year, popularity and your playtime, explained in plain words |
+| ![Awards](docs/screenshots/stats-awards.png) | ![Relationships](docs/screenshots/stats-relationships.png) |
+| **Backlog calculator.** "At 2 h a day you'll finish in…" | **Your next game.** Done in a weekend, long winter projects, treasures on your shelf |
+| ![Backlog calculator](docs/screenshots/stats-backlog.png) | ![Picks](docs/screenshots/stats-picks.png) |
+
+The page also has:
+- fun facts and a library funnel;
+- score distribution, and played vs waiting games side by side;
+- where your hours went, and you vs HowLongToBeat;
+- achievements and Gamerscore;
+- eras and shopping history (with the oldest unopened purchase, *the fossil*);
+- the last 24 months, genres, purchases vs Game Pass, devices and series.
+
+### ✨ And more
+- **English and Turkish**, switchable at any time.
+- Opens in its own app-like window. On Windows, a script creates a desktop / Start menu shortcut.
+- **Backup and restore** your marks, ratings and notes to a JSON file. Your Xbox token is never included.
+- CSV export.
+- Hide games you don't care about, with undo.
+- Keyboard shortcuts: <kbd>/</kbd> search, <kbd>R</kbd> what to play, <kbd>S</kbd> stats, <kbd>Esc</kbd> close.
+
+<p align="center"><img src="docs/screenshots/grid.png" width="85%" alt="Grid view"></p>
+
+## Installation
+
+The extension isn't on the Chrome Web Store, so you load it unpacked:
+
+1. **Download** this repository: **Code → Download ZIP**, then unzip it. You can also `git clone` it.
+2. Open `chrome://extensions` in Chrome (Edge, Brave and other Chromium browsers work too) and turn on **Developer mode**.
+3. Click **Load unpacked** and select the folder that contains `manifest.json`.
+4. Click the extension's toolbar icon. The app opens in its own window, in English; switch to Turkish with **EN / TR** at the top.
+
+**Updating:** replace the folder's contents (keep the same folder path) and press ⟳ on the extension card in `chrome://extensions`. Don't remove the extension, because that deletes its local data. Use **⋯ → Download backup** first if you're unsure.
+
+## Connecting your Xbox account
+
+1. Press **Connect with Xbox**. A `play.xbox.com` tab opens.
+2. Sign in with your Microsoft account if you aren't already.
+3. The extension notices the session, closes the tab and loads your library. Scores and lengths then fill in in the background.
+
+The first run takes a while for a big library. Metacritic is quick, but HowLongToBeat is queried about once a second to respect its rate limit. After that, everything comes from the local cache: scores refresh every 14 days and lengths every 30 days.
+
+Don't want to connect an account? Use **Paste a list** and type game titles, one per line.
+
+**Desktop shortcut (Windows):** double-click `Create-Desktop-Shortcut.bat`. It finds the Chrome profile you loaded the extension in and creates an *Xbox Library* shortcut that opens the app in its own window.
+
+## How it works
+
+| Data | Source |
+|---|---|
+| Games you've played, achievements, last played | `titlehub.xboxlive.com` (your Xbox Live session) |
+| Playtime | `userstats.xboxlive.com` |
+| Games you own, titles, covers | `collections.mp.microsoft.com`, `displaycatalog.mp.microsoft.com` |
+| User score, Metascore, genres, release date | `backend.metacritic.com` |
+| Lengths | `howlongtobeat.com` |
+
+- `content.js` runs on `play.xbox.com` / `www.xbox.com`. It reads the Xbox Live token that the site already keeps in its own storage and saves it to the extension's local storage.
+- `rules.json` (declarativeNetRequest) sets the `Origin` / `Referer` headers these endpoints expect.
+- Metacritic lookups run five at a time. HowLongToBeat requests go through one spaced-out queue that pauses automatically when the site says "too many requests".
+- Title matching across the three services is fuzzy:
+  - edition and platform suffixes are stripped;
+  - sequel numbers must agree;
+  - release years break ties;
+  - uncertain matches are marked **≈**, and you can fix any match by pasting the right Metacritic URL.
+
+### Privacy
+- Everything (your library, scores, marks, ratings, notes and the Xbox token) stays in `chrome.storage.local` in your browser.
+- Requests go only to the Microsoft, Metacritic and HowLongToBeat endpoints above. There are no analytics, no telemetry and no third-party servers.
+- **⋯ → Reset all data** wipes everything.
+
+### Permissions
+| Permission | Why |
+|---|---|
+| `storage`, `unlimitedStorage` | Local cache for libraries with hundreds of games |
+| `declarativeNetRequest` | The request headers mentioned above |
+| Host permissions | Only the domains in the table above |
+| Content script on `xbox.com` | To read your own session token after you sign in |
+
+## FAQ
+
+**Is it safe to use my Xbox session like this?**
+The extension only reads your own data, with the same requests the Xbox website makes when you're signed in. The token never leaves your browser. Still, this is an unofficial tool: read the code (it's small and has no build step) and use it at your own risk.
+
+**Why is a game matched to the wrong Metacritic page?**
+Store titles are sometimes generic ("Call of Duty®") or carry edition names. Use **⋯ → Fix the Metacritic match** and paste the right URL. The fix is remembered.
+
+**Why don't some games have playtime?**
+Xbox doesn't record playtime for every title (especially older or PC ones). Achievements still count towards "played".
+
+**Can I use it on Edge or Brave?**
+Yes, any Chromium browser that supports Manifest V3 extensions.
+
+## Limitations and disclaimer
+
+This is an **unofficial** project. It isn't affiliated with or endorsed by Microsoft, Xbox, Metacritic or HowLongToBeat, and all trademarks belong to their owners.
+
+None of these services offers a public API for this data. The extension reads the same endpoints their websites use, so any of them can change without notice and break part of the app. It's meant for personal use: please respect the sites' terms and don't lower the request spacing.
+
+## Development
+
+There's no build step: the extension is plain HTML, CSS and JavaScript.
+
+```
+app.html / app.css    UI
+app.js                state, data fetching, list/grid, details panel, dialogs
+home.js               the home strip (game of the day, monthly goal, facts)
+stats.js              the Stats page
+lib.js                pure helpers (title cleaning, fuzzy matching, API parsing), also loadable in Node
+i18n.js               language switching
+background.js         opens the app in its own window
+content.js            reads the Xbox session token on xbox.com
+rules.json            request headers for the APIs
+_locales/             extension name and description (en, tr)
+tests/                unit tests for lib.js
+```
+
+Run the tests with Node 18 or newer:
+
+```
+npm test        # or: node --test
+```
+
+**Translations:** static text in `app.html` is English, with the Turkish version in `data-tr`, `data-tr-title` and `data-tr-ph` attributes. Dynamic text uses `L("türkçe", "english")`. Adding a third language would mean turning `L()` into a key-based dictionary, and pull requests for that are welcome.
+
+Issues and pull requests are welcome. Please include a screenshot for UI changes and keep the extension dependency-free.
+
+## License
+
+[MIT](LICENSE). See also the disclaimer above.
