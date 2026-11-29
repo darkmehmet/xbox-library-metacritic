@@ -359,7 +359,7 @@
     return `<div class="bk-res">
       <div><span class="k">${L("Oyun", "Games")}</span><b>${fmt(list.length)}</b><span class="s">${withH.length < list.length ? L(`${fmt(list.length - withH.length)} oyunun süresi bilinmiyor`, `length unknown for ${fmt(list.length - withH.length)}`) : L("hepsinin süresi biliniyor", "all lengths known")}</span></div>
       <div><span class="k">${L("Toplam süre", "Total time")}</span><b>${fH(tot)}</b><span class="s">${L("ana + ekstra", "main + extras")}</span></div>
-      <div><span class="k">${L("Bitiş tarihi", "Finish date")}</span><b>${withH.length ? dateL(end, { month: "long", year: "numeric" }) : "–"}</b><span class="s">${withH.length ? L(`≈ ${fmt(days)} gün`, `≈ ${fmt(days)} days`) : ""}</span></div>
+      <div><span class="k">${L("Bitiş tarihi", "Finish date")}</span><b>${withH.length ? dateL(end, { month: "short", year: "numeric" }) : "–"}</b><span class="s">${withH.length ? L(`≈ ${fmt(days)} gün`, `≈ ${fmt(days)} days`) : ""}</span></div>
     </div><p class="quip">${quip}</p>`;
   }
   const hpdLabel = () => `${fmt(ST.hpd, ST.hpd % 1 ? 1 : 0)} ${L("saat", ST.hpd === 1 ? "hour" : "hours")}`;

@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.3.1
+- Fix: the backlog calculator cut off the finish date ("September 20…"). It now shows a short date such as "Sep 2039" and never truncates.
+
 ## 3.3.0
 - Fix: Metacritic sends a user score of 0 until a game has enough ratings, so 0 now shows as **tbd** instead of 0.0. Existing data is cleaned on start.
 - Fix: placeholder release years from Metacritic (e.g. 2097, or next year for undated games) are ignored, and the real release date is used instead.

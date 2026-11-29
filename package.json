@@ -1,6 +1,6 @@
 {
   "name": "xbox-library-metacritic",
-  "version": "3.3.0",
+  "version": "3.3.1",
   "private": true,
   "description": "Chrome extension: your Xbox library with Metacritic scores, HowLongToBeat lengths, playtime and fun stats.",
   "license": "MIT",
