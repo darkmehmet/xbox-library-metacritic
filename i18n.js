@@ -8,6 +8,8 @@ const L = (tr, en) => (I18N.lang === "tr" ? tr : en);
 const LOC = () => (I18N.lang === "tr" ? "tr-TR" : "en-US");
 // "%42" in Turkish, "42%" in English
 const pctS = (n) => (I18N.lang === "tr" ? `%${n}` : `${n}%`);
+// English count with the right plural: nGames(1) → "1 game", nGames(5, "5") → "5 games"
+const nGames = (n, shown = String(n)) => `${shown} ${n === 1 ? "game" : "games"}`;
 // short hour unit
 const HU = () => L("sa", "h");
 

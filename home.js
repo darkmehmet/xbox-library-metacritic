@@ -56,7 +56,7 @@
     if (!pool.length) return null;
     // owned games, better scores (or your own rating) get more weight
     const sc = (g) => mark(g).rating || (S.mc[g.id] && S.mc[g.id].user) || 7;
-    const w = pool.map((g) => Math.pow(Math.max(0.5, sc(g) - 6.5), 2) * (g.owned !== false ? 1.6 : 1) * (mark(g).later ? 1.5 : 1));
+    const w = pool.map((g) => Math.pow(Math.max(0.5, sc(g) - 6.5), 2) * (g.owned !== false ? 1.6 : 1) * (mark(g).later ? 1.5 : 1) * (suspicious(g) ? 0.3 : 1));
     const r = rng(todayKey());
     let pick = null;
     for (let k = 0; k <= H.dayOffset; k++) {
@@ -110,7 +110,7 @@
     const lines = [];
     if (days != null && days >= 7) lines.push(L(`Kumanda seni özledi: son oyun oturumun ${days} gün önceydi. 🎮`, `Your controller misses you: your last session was ${days} days ago. 🎮`));
     if (days != null && days <= 1) lines.push(L("Dün de oynamışsın. Seriyi bozma! 🔥", "You played just yesterday. Keep the streak going! 🔥"));
-    if (backlog) lines.push(L(`Rafında ${backlog} oyun seni bekliyor. Bugün hangisi?`, `${backlog} games on your shelf are waiting for you. Which one today?`));
+    if (backlog) lines.push(L(`Rafında ${backlog} oyun seni bekliyor. Bugün hangisi?`, `${nGames(backlog)} on your shelf ${backlog === 1 ? "is" : "are"} waiting for you. Which one today?`));
     if (h >= 22 || h < 5) lines.push(L("“Bir bölüm daha” deyip sabahı etme. 😴", "Don't let “just one more level” turn into sunrise. 😴"));
     const line = lines.length ? lines[todayKey() % lines.length] : "";
     return `<div class="hm-greet"><h2>${hi}${name} ${emoji}</h2>${line ? `<p>${line}</p>` : ""}</div>`;

@@ -65,7 +65,7 @@ Click any game to open its details:
 - A **monthly goal** with a progress ring and confetti when you hit it.
 - **Did you know?** facts about your library.
 - **On this day**: games you bought on this date in earlier years.
-- **What should I play?** spins like a slot machine, and you can set the mood: something short, a long adventure, a hidden gem or a classic.
+- **What should I play?** spins like a slot machine and suggests a well-rated game from all your unplayed games, or only from your play-later list. Games on that list come up a bit more often. You can set the mood: something short, a long adventure, a hidden gem or a classic.
 
 <p align="center"><img src="docs/screenshots/pick.png" width="85%" alt="What should I play?"></p>
 

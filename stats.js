@@ -272,7 +272,7 @@
     const H = D.totalH;
     if (H >= 5) {
       F.push(["🎬", L(`Oynadığın ${fH(H)} ile <b>Yüzüklerin Efendisi</b> uzatılmış üçlemesini (≈11,4 sa) <b>${fmt(H / 11.4)}</b> kez izleyebilirdin.`, `With your ${fH(H)} you could have watched the extended <b>Lord of the Rings</b> trilogy (≈11.4 h) <b>${fmt(H / 11.4)}</b> times.`)]);
-      F.push(["🚶", L(`Bu sürede İstanbul'dan Ankara'ya (≈450 km) <b>${fmt(H / 90, H / 90 < 10 ? 1 : 0)}</b> kez yürüyerek gidebilirdin.`, `In that time you could have walked from London to Edinburgh (≈650 km) <b>${fmt(H / 130, H / 130 < 10 ? 1 : 0)}</b> times.`)]);
+      F.push(["🚶", L(`Oynadığın ${fH(H)} sürede İstanbul'dan Ankara'ya (≈450 km) <b>${fmt(H / 90, H / 90 < 10 ? 1 : 0)}</b> kez yürüyerek gidebilirdin.`, `In your ${fH(H)} of play you could have walked from London to Edinburgh (≈650 km) <b>${fmt(H / 130, H / 130 < 10 ? 1 : 0)}</b> times.`)]);
       F.push(["🩺", L(`Toplam süren <b>${fmt(H / 24)}</b> adet 24 saatlik nöbete ya da <b>${fmt(H / 8)}</b> mesai gününe denk.`, `Your total equals <b>${fmt(H / 24)}</b> full 24-hour days or <b>${fmt(H / 8)}</b> working days.`)]);
     }
     const fullR = D.R.filter((r) => r.full);
@@ -390,7 +390,7 @@
     }
     const bars = use.map((b) => {
       const t = b.p + b.u;
-      return `<div class="vb" data-tip="${esc(L(`${b.lo}–${b.lo + 1} puan: ${t} oyun\n${b.p} oynadın · ${b.u} oynamadın`, `Score ${b.lo}–${b.lo + 1}: ${t} games\n${b.p} played · ${b.u} not played`))}">
+      return `<div class="vb" data-tip="${esc(L(`${b.lo}–${b.lo + 1} puan: ${t} oyun\n${b.p} oynadın · ${b.u} oynamadın`, `Score ${b.lo}–${b.lo + 1}: ${nGames(t)}\n${b.p} played · ${b.u} not played`))}">
         <div class="vs" style="height:${(t / max) * 100}%">${segs(b.u, b.p)}</div>
         <span>${b.lo}–${b.lo + 1}</span></div>`;
     }).join("");
@@ -516,7 +516,7 @@
     const lbl = (b) => (b.y + 4 >= YEAR ? `${b.y}+` : `${b.y}–${String(b.y + 4).slice(2)}`);
     return section("eras", L("📅 Dönemler", "📅 Eras"), L(`Kütüphanenin medyan çıkış yılı <b>${Math.round(median(Ly.map((r) => r.year)))}</b>. En eskisi ${gl(oldest)} (${oldest.year}), en yenisi ${gl(newest)} (${newest.year}).`,
       `The median release year of your library is <b>${Math.round(median(Ly.map((r) => r.year)))}</b>. The oldest is ${gl(oldest)} (${oldest.year}), the newest ${gl(newest)} (${newest.year}).`),
-      `${LG2()}<div class="vbars">${buckets.map((b) => `<div class="vb" data-tip="${esc(L(`${lbl(b)}: ${b.p + b.u} oyun (${b.p} oynadın)\nSenin saatin: ${fH(b.h)}${b.us.length ? `\nOrt. kullanıcı puanı: ${fU(mean(b.us))}` : ""}`, `${lbl(b)}: ${b.p + b.u} games (${b.p} played)\nYour hours: ${fH(b.h)}${b.us.length ? `\nAvg. user score: ${fU(mean(b.us))}` : ""}`))}">
+      `${LG2()}<div class="vbars">${buckets.map((b) => `<div class="vb" data-tip="${esc(L(`${lbl(b)}: ${b.p + b.u} oyun (${b.p} oynadın)\nSenin saatin: ${fH(b.h)}${b.us.length ? `\nOrt. kullanıcı puanı: ${fU(mean(b.us))}` : ""}`, `${lbl(b)}: ${nGames(b.p + b.u)} (${b.p} played)\nYour hours: ${fH(b.h)}${b.us.length ? `\nAvg. user score: ${fU(mean(b.us))}` : ""}`))}">
         <div class="vs" style="height:${((b.p + b.u) / max) * 100}%">${segs(b.u, b.p)}</div><span>${lbl(b)}</span></div>`).join("")}</div>
       <div class="cmp2">${gold && gold.h ? `<div><span class="k">${L("Altın çağın", "Your golden age")}</span><b>${lbl(gold)}</b><span class="s">${L(`saatlerinin %${pc(gold.h, D.totalH)} kadarı bu dönemin oyunlarına`, `${pc(gold.h, D.totalH)}% of your hours went to games from this era`)}</span></div>` : ""}
       ${best ? `<div><span class="k">${L("En iyi puanlı dönem", "Best-rated era")}</span><b>${lbl(best)}</b><span class="s">${L(`kütüphanende ort. ${fU(mean(best.us))} puan`, `avg. ${fU(mean(best.us))} in your library`)}</span></div>` : ""}</div>`, "w6");
@@ -537,7 +537,7 @@
     const thisY = La.filter((r) => new Date(r.acq).getFullYear() === YEAR);
     const thisYUn = thisY.filter((r) => !r.touched).length;
     return section("buy", L("🛍️ Alışveriş geçmişi", "🛍️ Shopping history"), L(`En çok oyun aldığın yıl <b>${top.y}</b>: ${games(top.p + top.u)}, bunların %${pc(top.p, top.p + top.u)} kadarını oynadın.`, `Your biggest shopping year was <b>${top.y}</b>: ${games(top.p + top.u)}, and you've played ${pc(top.p, top.p + top.u)}% of them.`),
-      `${LG2()}<div class="vbars">${arr.map((b) => `<div class="vb" data-tip="${esc(L(`${b.y}: ${b.p + b.u} oyun alındı\n${b.p} oynandı · ${b.u} bekliyor`, `${b.y}: ${b.p + b.u} games bought\n${b.p} played · ${b.u} waiting`))}">
+      `${LG2()}<div class="vbars">${arr.map((b) => `<div class="vb" data-tip="${esc(L(`${b.y}: ${b.p + b.u} oyun alındı\n${b.p} oynandı · ${b.u} bekliyor`, `${b.y}: ${nGames(b.p + b.u)} bought\n${b.p} played · ${b.u} waiting`))}">
         <div class="vs" style="height:${((b.p + b.u) / max) * 100}%">${segs(b.u, b.p)}</div><span>${String(b.y).slice(arr.length > 8 ? 2 : 0)}</span></div>`).join("")}</div>
       <h3>${L("Hangi ay alıyorsun?", "Which month do you buy in?")}</h3>
       <div class="months">${mo.map((v, i) => `<div data-tip="${esc(`${MONTHS()[i]}: ${games(v)}`)}"><i style="height:${mMax ? Math.max(4, (v / mMax) * 100) : 0}%;${i === mBest ? "" : "opacity:.45"}"></i><span>${MON3()[i]}</span></div>`).join("")}</div>
@@ -590,12 +590,13 @@
         ${byH && byH.h ? `<div><span class="k">${L("En çok saat verdiğin", "Most hours")}</span><b class="sm">${esc(byH.n)}</b><span class="s">${fH(byH.h)}</span></div>` : ""}
         ${loyal && loyal.h ? `<div><span class="k">${L("Oyun başına en sadık", "Most loyal per game")}</span><b class="sm">${esc(loyal.n)}</b><span class="s">${L("oyun başına", "per game")} ${fH(loyal.h / loyal.p)}</span></div>` : ""}
         ${bestS ? `<div><span class="k">${L("Kütüphanende en iyi puanlı", "Best rated in your library")}</span><b class="sm">${esc(bestS.n)}</b><span class="s">${L("ort.", "avg.")} ${fU(mean(bestS.us))}</span></div>` : ""}
-        ${ignored ? `<div><span class="k">${L("Hiç dokunmadığın", "Never touched")}</span><b class="sm">${esc(ignored.n)}</b><span class="s">${L(`${ignored.c} oyun bekliyor 👀`, `${ignored.c} games waiting 👀`)}</span></div>` : ""}
+        ${ignored ? `<div><span class="k">${L("Hiç dokunmadığın", "Never touched")}</span><b class="sm">${esc(ignored.n)}</b><span class="s">${L(`${ignored.c} oyun bekliyor 👀`, `${nGames(ignored.c)} waiting 👀`)}</span></div>` : ""}
       </div>`, "w6");
   }
 
   // series detection: shared leading words of the titles
   const STOPW = new Set(["the", "dead", "dark", "super", "red", "new", "final", "total", "age", "world", "black", "grand", "just", "mass", "rise", "shadow", "god", "little", "lost", "night", "sea", "state", "death", "far", "star", "call", "need", "tom", "middle", "sid", "lego", "disney", "marvel", "dragon", "sniper", "monster", "a", "battle", "kingdom", "crash", "sonic", "crimson", "ark", "my", "two", "one", "street", "space", "hello", "into"]);
+  const LINKW = new Set(["of", "the", "and", "de", "for", "a", "to", "in"]);
   function franchises(D) {
     const words = (n) => XL.cleanTitle(n).replace(/[™®©]/g, "").split(/[\s:–—-]+/).map((w) => w.replace(/[^\p{L}\p{N}']/gu, "")).filter(Boolean);
     const groupBy = (list, k) => { const m = new Map(); for (const x of list) { if (x.w.length < k) continue; const key = x.w.slice(0, k).join(" ").toLowerCase(); (m.get(key) || m.set(key, []).get(key)).push(x); } return m; };
@@ -604,13 +605,21 @@
     for (const [key, Lg] of groupBy(items, 1)) {
       if (Lg.length < 2) continue;
       if (STOPW.has(key) || key.length < 3 || /^\d+$/.test(key)) {
-        for (const [, L2] of groupBy(Lg, 2)) if (L2.length >= 2) out.push(L2);
+        for (const [k2, L2] of groupBy(Lg, 2)) {
+          if (L2.length < 2) continue;
+          // "Call of …", "Lord of the …": two words are not enough, so group by three
+          if (LINKW.has(k2.split(" ")[1])) { for (const [, L3] of groupBy(L2, 3)) if (L3.length >= 2) out.push(L3); }
+          else out.push(L2);
+        }
       } else out.push(Lg);
     }
     const S2 = out.map((Lg) => {
       let k = 1;
       while (Lg.every((x) => x.w.length > k && x.w[k].toLowerCase() === Lg[0].w[k].toLowerCase()) && k < 3) k++;
-      const label = Lg[0].w.slice(0, k).join(" ");
+      // label from the best-cased title ("Resident Evil", not "resident evil")
+      const cands = Lg.map((x) => x.w.slice(0, k).join(" "));
+      const mixed = cands.find((c) => c !== c.toLowerCase() && c !== c.toUpperCase());
+      const label = mixed || (cands.find((c) => c !== c.toLowerCase()) || cands[0].replace(/\p{L}+/gu, (w) => w[0].toUpperCase() + w.slice(1)));
       const rs = Lg.map((x) => x.r);
       return { label, rs, h: sum(rs.map((r) => r.hrs)), p: rs.filter((r) => r.played).length, us: rs.filter((r) => r.user != null).map((r) => r.user) };
     }).filter((x) => x.rs.length >= 2 && x.label.length >= 3).sort((a, b) => b.rs.length - a.rs.length || b.h - a.h).slice(0, 8);
@@ -649,7 +658,7 @@
     const maxD = Math.max(1, ...dv.map((x) => x.c));
     if (!dv.length && !(ST.scope === "all" && B.n)) return "";
     const body = `${ST.scope === "all" && B.n ? `<table class="vs-t"><thead><tr><th></th><th>${L("💳 Satın aldıklarım", "💳 Purchased")}</th><th>${L("🎟️ Game Pass / ücretsiz", "🎟️ Game Pass / free")}</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table>${verdict ? `<p class="verdict">${verdict}</p>` : ""}` : ""}
-      ${dv.length ? `<h3>${L("🖥️ Cihazlar", "🖥️ Devices")}</h3><div class="hbars">${dv.map((x) => `<div class="hb nt"><span class="nm">${esc(x.n)}</span><div class="trk"><i style="width:${(x.c / maxD) * 100}%;background:${C2}"></i></div><span class="v"><b>${x.c}</b> ${L("oyun", "games")}${x.h ? ` <span class="muted">· ${fH(x.h)}</span>` : ""}</span></div>`).join("")}</div>
+      ${dv.length ? `<h3>${L("🖥️ Cihazlar", "🖥️ Devices")}</h3><div class="hbars">${dv.map((x) => `<div class="hb nt"><span class="nm">${esc(x.n)}</span><div class="trk"><i style="width:${(x.c / maxD) * 100}%;background:${C2}"></i></div><span class="v"><b>${x.c}</b> ${L("oyun", x.c === 1 ? "game" : "games")}${x.h ? ` <span class="muted">· ${fH(x.h)}</span>` : ""}</span></div>`).join("")}</div>
       <p class="note-s">${L("Birden çok cihazda açılan oyunların saati cihazlara eşit bölünür.", "Hours of games played on several devices are split evenly between them.")}</p>` : ""}`;
     return section("gp", L("💳 Satın alma vs Game Pass · Cihazlar", "💳 Purchases vs Game Pass · Devices"), "", body, "w6");
   }
@@ -743,7 +752,7 @@
   }
 
   function picks(D) {
-    const pool = D.unplayed.filter((r) => r.user != null);
+    const pool = D.unplayed.filter((r) => r.user != null && !r.sus); // a likely wrong match has an unreliable score
     if (pool.length < 3) return "";
     const score = (r) => r.user + Math.min(1, Math.log10(Math.max(1, r.votes)) / 4);
     const col = (t, sub, Lg, val) => Lg.length ? `<div class="pcol"><h3>${t}</h3><p class="note-s">${sub}</p><ul class="mini-l">${Lg.map((r) => `<li data-id="${esc(r.id)}">${th(r, 34)}<span class="nm">${gl(r)}<small>${val(r)}</small></span>${uPill(r.user)}${heart(r)}</li>`).join("")}</ul></div>` : "";

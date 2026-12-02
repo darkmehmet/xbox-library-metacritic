@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.4.0
+- **What should I play?** no longer depends on the open tab. It suggests from **all your unplayed games** by default, or only from **your play-later list** with the new switch at the top. Games on the play-later list come up a bit more often. Before, opening it on the Play later tab (which the app remembers) meant it only ever suggested games from that list.
+- Possibly wrong Metacritic matches (≈) come up less often in suggestions and the game of the day, show a warning in the picker, and are left out of the "Your next game" lists on the Stats page.
+- **Unhide all** brings hidden games back at once instead of waiting for the next "Refresh from Xbox".
+- Series names are cleaner: "Call of Duty" instead of "Call of", "Resident Evil" instead of "resident evil".
+- Bars on the Stats page (hours, devices) now line up.
+- Stat cards stay in one row on mid-sized windows instead of wrapping to 3 + 2.
+- English text no longer says "1 games", and a fun fact on the home screen no longer starts with an unclear "In that time".
+
 ## 3.3.2
 - The app and the extension are now simply called **Xbox Library** (Turkish: **Xbox Kütüphanem**) in the window title, the toolbar and `chrome://extensions`.
 

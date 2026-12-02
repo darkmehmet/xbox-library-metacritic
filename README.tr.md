@@ -55,7 +55,7 @@ Hesap bağlamak istemezseniz **Liste yapıştır** sekmesinden oyun adlarını a
   - başarımlar, satın alma ve son oynama tarihleri;
   - kütüphanenizdeki benzer oyunlar;
   - oyuna **1–10 arası kendi puanınız** ve size özel **notunuz**.
-- **Ne oynasam?** (ya da **R** tuşu): Slot makinesi gibi döner ve şu anki listeden, puanı yüksek oyunları daha sık seçen rastgele bir öneri yapar. Ruh hâli seçebilirsiniz: kısa bir şey, uzun macera, gizli cevher ya da klasik.
+- **Ne oynasam?** (ya da **R** tuşu): Slot makinesi gibi döner ve oynamadığınız tüm oyunlardan ya da yalnızca sonra oyna listenizden, puanı yüksek oyunları daha sık seçen rastgele bir öneri yapar. Sonra oyna listesindeki oyunlar biraz daha sık çıkar. Ruh hâli seçebilirsiniz: kısa bir şey, uzun macera, gizli cevher ya da klasik.
 - **İstatistikler:**
   - oyuncu tipiniz (13 tip), seviye ve XP;
   - not ve belgeli oyuncu karnesi;

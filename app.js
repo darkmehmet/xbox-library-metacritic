@@ -34,6 +34,7 @@ const S = {
   settings: { rule: true, minHours: 2, minPct: 1 },
   sort: { key: "user", dir: "desc" },
   pickMood: "any",
+  pickScope: "all",
   drawerId: null,
   running: false,
   pending: false,
@@ -267,7 +268,7 @@ function loadManual() {
   }
   S.games = existing.concat(added);
   store.set({ games: S.games });
-  setMsg(L(`${added.length} oyun eklendi. Puanlar getiriliyor…`, `${added.length} games added. Fetching scores…`), "ok");
+  setMsg(L(`${added.length} oyun eklendi. Puanlar getiriliyor…`, `${nGames(added.length)} added. Fetching scores…`), "ok");
   $("setup").classList.add("hidden");
   render();
   runFetch(false);
@@ -486,7 +487,7 @@ async function runFetch(all) {
   $("btnFetch").disabled = false; $("btnStop").classList.add("hidden");
   const errs = list.filter(({ g }) => (S.mc[g.id] || {}).status === "error" || (S.hltb[g.id] || {}).status === "error").length;
   setProgress(mcDone + hlDone, total, S.stop ? L("Durduruldu — kalanlar uygulama açılınca kendiliğinden tamamlanır.", "Stopped — the rest will be completed next time the app opens.")
-    : errs ? L(`Bitti — ${errs} oyunda bağlantı hatası; uygulama bir sonraki açılışta yalnız onları yeniden dener.`, `Done — connection errors for ${errs} games; the app retries only those next time it opens.`)
+    : errs ? L(`Bitti — ${errs} oyunda bağlantı hatası; uygulama bir sonraki açılışta yalnız onları yeniden dener.`, `Done — connection errors for ${nGames(errs)}; the app retries only those next time it opens.`)
       : L("Bitti. Sonuçlar kaydedildi.", "Done. Results saved."));
   render(); renderSync();
   const again = S.pending && !S.stop;
@@ -747,7 +748,7 @@ function filtersActive() {
   return !!$("q").value || ["device", "ownership", "genre"].some((id) => $(id).value) || ["minUser", "minHours", "maxHours"].some((id) => Number($(id).value))
     || ["min100", "hideNoScore", "gpOnly"].some((id) => $(id).checked);
 }
-function filtered() {
+function filtered(view = S.view) {
   const q = XL.normalize($("q").value);
   const dev = $("device").value;
   const genre = $("genre").value;
@@ -761,9 +762,9 @@ function filtered() {
   const minU = Number($("minUser").value) || 0;
   ["minHours", "minUser", "genre", "device", "ownership"].forEach((id) => $(id).classList.toggle("on", !!$(id).value && $(id).value !== "0"));
   return S.games.filter((g) => {
-    if (S.view === "later" && !mark(g).later) return false;
-    if (S.view === "played" && !isPlayed(g)) return false;
-    if (S.view === "unplayed" && isPlayed(g)) return false;
+    if (view === "later" && !mark(g).later) return false;
+    if (view === "played" && !isPlayed(g)) return false;
+    if (view === "unplayed" && isPlayed(g)) return false;
     if (own === "owned" && g.owned === false) return false;
     if (own === "notowned" && g.owned !== false) return false;
     const m = S.mc[g.id] || {};
@@ -948,7 +949,7 @@ function render() {
   const scored = rows.filter((g) => (S.mc[g.id] || {}).status === "ok" && S.mc[g.id].user != null).length;
   const nh = rows.filter((g) => (S.hltb[g.id] || {}).status === "ok").length;
   const nfd = rows.filter((g) => (S.mc[g.id] || {}).status === "notfound").length;
-  $("stats").textContent = S.games.length ? L(`${rows.length} oyun · ${scored} puanlı · ${nh} süreli${nfd ? ` · ${nfd} eşleşmedi` : ""}`, `${rows.length} games · ${scored} scored · ${nh} with length${nfd ? ` · ${nfd} unmatched` : ""}`) : "";
+  $("stats").textContent = S.games.length ? L(`${rows.length} oyun · ${scored} puanlı · ${nh} süreli${nfd ? ` · ${nfd} eşleşmedi` : ""}`, `${nGames(rows.length)} · ${scored} scored · ${nh} with length${nfd ? ` · ${nfd} unmatched` : ""}`) : "";
 }
 
 // ---------- Game detail panel ----------
@@ -1106,7 +1107,7 @@ async function hideGame(id) {
   if (idx < 0) return;
   const g = S.games[idx];
   S.games.splice(idx, 1);
-  S.hidden[id] = { name: g.name, ts: Date.now() };
+  S.hidden[id] = { name: g.name, ts: Date.now(), game: g }; // keep the game so "unhide" can bring it back at once
   if (S.drawerId === id) closeDrawer();
   await store.set({ games: S.games, hidden: S.hidden });
   render();
@@ -1217,7 +1218,7 @@ function download(blob, name) {
 }
 
 // ---- backup / restore (the Xbox session token is never included) ----
-const BACKUP_KEYS = ["account", "games", "mc", "hltb", "overrides", "marks", "hidden", "settings", "sort", "filters", "view", "layout", "sync", "statsPrefs", "lang", "pickMood"];
+const BACKUP_KEYS = ["account", "games", "mc", "hltb", "overrides", "marks", "hidden", "settings", "sort", "filters", "view", "layout", "sync", "statsPrefs", "lang", "pickMood", "pickScope"];
 async function backup() {
   closeMenus();
   const data = await store.get(BACKUP_KEYS);
@@ -1233,7 +1234,7 @@ async function restore(file) {
   const when = j.exportedAt ? new Date(j.exportedAt).toLocaleString(LOC()) : "?";
   if (!await ask(L("Yedek geri yüklensin mi?", "Restore this backup?"),
     L(`${when} tarihli yedek: ${d.games.length} oyun, ${Object.keys(d.marks || {}).length} işaretli oyun.\nŞu anki liste, puanlar, işaretler ve ayarlar bu yedekle değiştirilir. Xbox bağlantınız korunur.`,
-      `Backup from ${when}: ${d.games.length} games, ${Object.keys(d.marks || {}).length} with marks.\nYour current list, scores, marks and settings will be replaced. Your Xbox connection is kept.`),
+      `Backup from ${when}: ${nGames(d.games.length)}, ${Object.keys(d.marks || {}).length} with marks.\nYour current list, scores, marks and settings will be replaced. Your Xbox connection is kept.`),
     L("Geri yükle", "Restore"), true)) return;
   const clean = {};
   for (const k of BACKUP_KEYS) if (d[k] !== undefined) clean[k] = d[k];
@@ -1303,8 +1304,8 @@ async function resetAll() {
 }
 
 // ---- "What should I play?" ----
-// A random pick from the current tab and filters (on "All games" only unplayed ones),
-// favouring well-rated games; the mood narrows it down.
+// A random pick from your unplayed games (or only the play-later list), whatever tab is open.
+// The filters still apply; better-rated games and play-later games come up more often.
 let pickId = null, pickSeen = [];
 const MOODS = {
   any: () => true,
@@ -1314,8 +1315,8 @@ const MOODS = {
   classic: (g) => { const y = yearFor(g); return y && y <= 2012; },
 };
 function pickCandidates() {
-  let list = filtered().filter((g) => !g.type || g.type === "Game");
-  if (S.view === "all" || S.view === "stats") list = list.filter((g) => !isPlayed(g));
+  let list = filtered(null).filter((g) => !g.type || g.type === "Game");
+  list = S.pickScope === "later" ? list.filter((g) => mark(g).later) : list.filter((g) => !isPlayed(g));
   list = list.filter((g) => { const m = S.mc[g.id]; return m && m.status === "ok" && m.user != null; });
   return list.filter(MOODS[S.pickMood] || MOODS.any);
 }
@@ -1324,7 +1325,7 @@ function pickOne() {
   if (!list.length) return null;
   const fresh = list.filter((g) => !pickSeen.includes(g.id));
   if (fresh.length) list = fresh; else pickSeen = [];
-  const w = list.map((g) => Math.pow(Math.max(0.5, S.mc[g.id].user - 4), 3) * (S.mc[g.id].userCount >= 100 ? 1 : 0.4));
+  const w = list.map((g) => Math.pow(Math.max(0.5, S.mc[g.id].user - 4), 3) * (S.mc[g.id].userCount >= 100 ? 1 : 0.4) * (mark(g).later ? 1.5 : 1) * (suspicious(g) ? 0.3 : 1)); // a possibly wrong match comes up less
   let r = Math.random() * w.reduce((a, b) => a + b, 0);
   for (let i = 0; i < list.length; i++) { r -= w[i]; if (r <= 0) return list[i]; }
   return list[list.length - 1];
@@ -1333,14 +1334,22 @@ let pickSpin = 0;
 async function showPick(spin = true) {
   closeMenus();
   document.querySelectorAll("#moods button").forEach((b) => b.classList.toggle("active", b.dataset.mood === S.pickMood));
+  const nLater = S.games.filter((g) => mark(g).later).length;
+  document.querySelectorAll("#pickScope button").forEach((b) => {
+    b.classList.toggle("active", b.dataset.scope === S.pickScope);
+    const n = b.querySelector(".n"); if (n && b.dataset.scope === "later") n.textContent = nf(nLater);
+  });
   const g = pickOne();
   const dlg = $("pickDlg");
   dlg.returnValue = "";
   if (!g) {
     pickId = null;
-    $("pickBody").innerHTML = `<p class="pick-empty">${S.pickMood === "any"
-      ? L("Bu listede kullanıcı puanı olan oynanmamış oyun yok.", "There's no unplayed game with a user score in this list.")
-      : L("Bu ruh hâline uyan oyun yok. Başka bir seçenek deneyin ya da filtreleri gevşetin.", "No game fits this mood. Try another one or loosen the filters.")}</p>`;
+    const why = S.pickScope === "later" && !nLater
+      ? L("Sonra oyna listen boş. Üstten “Oynamadığım tüm oyunlar”ı seç ya da bir oyunun yanındaki ♡ ile listeye ekle.", "Your play-later list is empty. Choose “All unplayed games” above, or press ♡ next to a game to add it.")
+      : S.pickMood === "any"
+      ? L("Bu seçime uyan, kullanıcı puanı olan bir oyun yok. Filtreleri gevşetmeyi dene.", "No game with a user score fits this choice. Try loosening the filters.")
+      : L("Bu ruh hâline uyan oyun yok. Başka bir seçenek deneyin ya da filtreleri gevşetin.", "No game fits this mood. Try another one or loosen the filters.");
+    $("pickBody").innerHTML = `<p class="pick-empty">${why}</p>`;
     $("pickLater").classList.add("hidden");
     if (!dlg.open) dlg.showModal();
     return;
@@ -1367,10 +1376,12 @@ async function showPick(spin = true) {
   const src = imgUrl(g.img, 340);
   const cover = src ? `<img src="${esc(src)}" alt="">` : `<div class="ph phc" style="--h:${hueOf(g.name)}">${esc(initials(g.name))}</div>`;
   const hl = h.status === "ok" ? L(`${fmtH(h.main)} sa ana hikâye · ${fmtH(h.plus)} sa ana+ekstra · ${fmtH(h.full)} sa %100`, `${fmtH(h.main)} h main · ${fmtH(h.plus)} h main+extras · ${fmtH(h.full)} h completionist`) : L("bilinmiyor", "unknown");
-  const scope = {
-    all: L("oynamadığınız oyunlardan", "unplayed games"), stats: L("oynamadığınız oyunlardan", "unplayed games"), played: L("oynadıklarınızdan", "games you've played"),
-    unplayed: L("oynamadıklarınızdan", "unplayed games"), later: L("sonra oyna listenizden", "your play-later list"),
-  }[S.view];
+  const nPool = pickCandidates().length, filt = filtersActive();
+  const whyTxt = S.pickScope === "later"
+    ? L(`Sonra oyna listendeki ${nf(nPool)} oyundan seçildi${filt ? " (filtreler uygulandı)" : ""}; puanı yüksek olanlar daha sık çıkar.`,
+      `Picked from ${nGames(nPool, nf(nPool))} on your play-later list${filt ? " (filters applied)" : ""}; better-rated games come up more often.`)
+    : L(`Oynamadığın ${nf(nPool)} oyundan seçildi${filt ? " (filtreler uygulandı)" : ""}; puanı yüksek olanlar ve sonra oyna listendekiler daha sık çıkar.`,
+      `Picked from ${nf(nPool)} unplayed ${nPool === 1 ? "game" : "games"}${filt ? " (filters applied)" : ""}; better-rated games and ones on your play-later list come up more often.`);
   $("pickBody").innerHTML = `<div class="pk">${cover}<div>
     <div class="lbl">${L("Bugün bunu oyna", "Play this today")}</div>
     <h3>${esc(g.name)}</h3>
@@ -1382,7 +1393,8 @@ async function showPick(spin = true) {
       ${m.genres && m.genres.length ? `<span>${L("Tür", "Genre")}</span><b>${esc(m.genres.slice(0, 3).join(", "))}</b>` : ""}
       ${g.minutes ? `<span>${L("Oynadığın", "You played")}</span><b>${fmtMin(g.minutes)}</b>` : ""}
     </div>
-    <div class="why">${L(`Şu anki filtrelere uyan ${scope} (${pickCandidates().length} oyun) puanı yüksek olanlar daha sık seçilerek önerildi.`, `Picked from ${pickCandidates().length} ${scope} matching your current filters; better-rated games come up more often.`)}</div>
+    ${suspicious(g) ? `<div class="why"><span class="warn">≈</span> ${L(`Metacritic eşleşmesi (${m.year}) yanlış olabilir; puanı kontrol etmek için Ayrıntılar'a bak.`, `The Metacritic match (${m.year}) may be wrong; check Details before trusting the score.`)}</div>` : ""}
+    <div class="why">${whyTxt}${mark(g).later && S.pickScope !== "later" ? ` <span class="pk-later">♥ ${L("Sonra oyna listende", "On your play-later list")}</span>` : ""}</div>
   </div></div>`;
   $("pickLater").textContent = mark(g).later ? L("♥ Listede", "♥ In list") : L("♡ Sonra oyna", "♡ Play later");
   if (!dlg.open) dlg.showModal();
@@ -1441,10 +1453,17 @@ function bind() {
   $("setRule").addEventListener("change", () => $("ruleBox").classList.toggle("off", !$("setRule").checked));
   $("btnUnhide").onclick = async () => {
     const n = Object.keys(S.hidden).length;
+    const have = new Set(S.games.map((g) => g.id));
+    const back = Object.values(S.hidden).map((x) => x.game).filter((g) => g && g.id && !have.has(g.id));
     S.hidden = {};
-    await store.set({ hidden: S.hidden });
+    S.games.push(...back);
+    await store.set({ hidden: S.hidden, games: S.games });
     renderHiddenRow();
-    toast(L(`${n} oyun bir sonraki “Xbox'tan yenile”de geri gelecek.`, `${n} games will come back on the next “Refresh from Xbox”.`), { kind: "ok" });
+    render();
+    const rest = n - back.length;
+    toast(rest
+      ? L(`${back.length} oyun geri geldi; kalan ${rest} oyun bir sonraki “Xbox'tan yenile”de gelecek.`, `${back.length} ${back.length === 1 ? "game is" : "games are"} back; the other ${rest} will return on the next “Refresh from Xbox”.`)
+      : L(`${n} oyun geri geldi.`, n === 1 ? "1 game is back." : `${n} games are back.`), { kind: "ok" });
   };
   $("btnReset").onclick = resetAll;
   $("btnPick").onclick = showPick;
@@ -1453,6 +1472,12 @@ function bind() {
     const b = e.target.closest("[data-mood]");
     if (!b) return;
     S.pickMood = b.dataset.mood; store.set({ pickMood: S.pickMood }); pickSeen = [];
+    showPick();
+  });
+  $("pickScope").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-scope]");
+    if (!b || b.dataset.scope === S.pickScope) return;
+    S.pickScope = b.dataset.scope; store.set({ pickScope: S.pickScope }); pickSeen = [];
     showPick();
   });
   $("btnClear").onclick = async () => {
@@ -1565,12 +1590,13 @@ function saveFilters() {
 }
 
 async function init() {
-  const d = await store.get(["account", "games", "mc", "hltb", "overrides", "sort", "filters", "sync", "marks", "hidden", "view", "layout", "settings", "lang", "pickMood"]);
+  const d = await store.get(["account", "games", "mc", "hltb", "overrides", "sort", "filters", "sync", "marks", "hidden", "view", "layout", "settings", "lang", "pickMood", "pickScope"]);
   I18N.lang = d.lang === "tr" ? "tr" : "en"; // English unless the user picked Turkish
   applyI18n();
   bind();
   S.marks = d.marks || {}; S.hidden = d.hidden || {}; S.view = d.view || "all"; S.layout = d.layout || "list";
   S.pickMood = d.pickMood || "any";
+  S.pickScope = d.pickScope === "later" ? "later" : "all";
   S.settings = { ...S.settings, ...(d.settings || {}) };
   S.sync = d.sync || {};
   S.account = d.account || null;
