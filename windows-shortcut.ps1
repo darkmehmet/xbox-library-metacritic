@@ -59,7 +59,7 @@ foreach ($t in $targets) {
   $k.TargetPath = $chrome
   $k.Arguments = $arguments
   $k.WorkingDirectory = Split-Path $chrome
-  $k.Description = 'Xbox Library x Metacritic'
+  $k.Description = 'Xbox Library'
   if (Test-Path $icon) { $k.IconLocation = "$icon,0" }
   $k.Save()
 }

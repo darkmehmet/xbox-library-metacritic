@@ -25,6 +25,6 @@ function applyI18n(root = document) {
     });
   }
   document.documentElement.lang = I18N.lang;
-  document.title = L("Xbox Kütüphanem × Metacritic", "Xbox Library × Metacritic");
+  document.title = L("Xbox Kütüphanem", "Xbox Library");
   document.querySelectorAll("[data-lang]").forEach((b) => b.classList.toggle("active", b.dataset.lang === I18N.lang));
 }

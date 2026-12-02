@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.3.2
+- The app and the extension are now simply called **Xbox Library** (Turkish: **Xbox Kütüphanem**) in the window title, the toolbar and `chrome://extensions`.
+
 ## 3.3.1
 - Fix: the backlog calculator cut off the finish date ("September 20…"). It now shows a short date such as "Sep 2039" and never truncates.
 
