@@ -15,10 +15,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.3.2.zip"><img alt="Download v3.3.2" src="https://img.shields.io/badge/Download-v3.3.2%20(ZIP)-22b45a?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+  <a href="https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.4.0.zip"><img alt="Download v3.4.0" src="https://img.shields.io/badge/Download-v3.4.0%20(ZIP)-22b45a?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
 </p>
 
-<p align="center"><sub><a href="#installation">How to install</a> · <a href="https://github.com/darkmehmet/xbox-library-metacritic/releases/tag/v3.3.2">Release notes</a></sub></p>
+<p align="center"><sub><a href="#installation">How to install</a> · <a href="https://github.com/darkmehmet/xbox-library-metacritic/releases/tag/v3.4.0">Release notes</a></sub></p>
 
 <p align="center"><i>Türkçe için: <a href="README.tr.md">README.tr.md</a></i></p>
 
@@ -105,7 +105,7 @@ The page also has:
 
 The extension isn't on the Chrome Web Store, so you load it unpacked:
 
-1. **[Download v3.3.2 (ZIP)](https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.3.2.zip)** and unzip it. You get a folder named `xbox-library-metacritic-3.3.2`. You can also `git clone` the repository.
+1. **[Download v3.4.0 (ZIP)](https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.4.0.zip)** and unzip it. You get a folder named `xbox-library-metacritic-3.4.0`. You can also `git clone` the repository.
 2. Open `chrome://extensions` in Chrome (Edge, Brave and other Chromium browsers work too) and turn on **Developer mode**.
 3. Click **Load unpacked** and select the unzipped folder (the one that contains `manifest.json`).
 4. Click the extension's toolbar icon. The app opens in its own window, in English; switch to Turkish with **EN / TR** at the top.
