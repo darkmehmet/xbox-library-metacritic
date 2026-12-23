@@ -1,0 +1,11 @@
+/* rating gets its own row so the ten buttons never overflow */
+.dr-scores { grid-template-columns: auto 1fr; }
+.dr-scores .dr-my { grid-column: 1 / -1; padding-top: 10px; border-top: 1px solid var(--line); }
+.rate button { width: 30px; height: 28px; font-size: 12.5px; }
+.rate { gap: 4px; }
+
+/* coloured placeholders for games without a cover (stable hue per title) */
+.phc { background: linear-gradient(135deg, hsl(var(--h) 45% 32%), hsl(calc(var(--h) + 40) 50% 13%)) !important; color: hsla(0, 0%, 100%, .85) !important; font-weight: 800; letter-spacing: .02em; text-shadow: 0 1px 6px rgba(0, 0, 0, .35); }
+td .cover.phc { display: grid; place-items: center; font-size: 21px; }
+.hm-cv .ph, .dr-cv .ph { width: 100%; height: 100%; display: grid; place-items: center; }
+.hm-cv .ph.phc, .dr-cv .ph.phc { font-size: 36px; }

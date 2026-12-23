@@ -1,0 +1,66 @@
+/* =========================== home strip =========================== */
+.home { margin-bottom: 16px; }
+.hm-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.home.collapsed .hm-top { margin-bottom: 0; }
+.hm-greet { flex: 1; min-width: 0; }
+.hm-greet h2 { margin: 0; font-size: 21px; font-weight: 750; letter-spacing: -.01em; }
+.hm-greet p { margin: 2px 0 0; color: var(--muted); font-size: 13.5px; }
+.hm-toggle { flex: none; font-size: 14px; }
+.hm-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; }
+.hm-card { position: relative; background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; min-width: 0; overflow: hidden; }
+.hm-k { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--accent); }
+.hm-why { margin: 10px 0 0; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.hm-why b { color: var(--text); }
+[data-open] { cursor: pointer; }
+
+.hm-pick { display: flex; gap: 16px; align-items: stretch; }
+.hm-pick::before { content: ""; position: absolute; inset: -40% -10% auto 45%; height: 160%; background: radial-gradient(closest-side, rgba(47, 209, 107, .12), transparent); pointer-events: none; }
+.hm-cv { width: 132px; flex: none; border-radius: 14px; overflow: hidden; background: #1c2320; box-shadow: var(--shadow); display: grid; place-items: center; aspect-ratio: 1; align-self: flex-start; transition: transform .2s; }
+.hm-cv:hover { transform: scale(1.03) rotate(-1deg); }
+.hm-cv img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hm-cv .ph { font-size: 34px; font-weight: 800; color: #2b3430; }
+.hm-body { min-width: 0; display: flex; flex-direction: column; }
+.hm-body h3 { margin: 6px 0 8px; font-size: 18px; line-height: 1.25; letter-spacing: -.01em; }
+.hm-body h3:hover { color: var(--accent); }
+.hm-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.hm-chips span:not(.pill) { padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line-2); }
+.hm-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 12px; }
+.hm-acts .heartb.on { color: var(--heart); border-color: rgba(255, 77, 109, .45); }
+.hm-acts .heartb.on svg { fill: var(--heart); }
+
+.hm-goal-row { display: flex; gap: 14px; align-items: center; margin-top: 10px; }
+.ring { width: 88px; height: 88px; flex: none; transform: rotate(-90deg); }
+.ring .rt { fill: none; stroke: var(--c0); stroke-width: 8; }
+.ring .rv { fill: none; stroke: var(--accent); stroke-width: 8; stroke-linecap: round; transition: stroke-dashoffset .8s ease; }
+.ring.done .rv { stroke: var(--yellow); }
+.ring text { transform: rotate(90deg); transform-origin: 42px 42px; fill: var(--text); stroke: none; }
+.ring .rn { font-size: 19px; font-weight: 800; }
+.ring .rl { font-size: 10px; fill: var(--muted); }
+.hm-goal-t { font-size: 13px; color: var(--muted); }
+.hm-step { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; }
+.hm-step .ib { border-color: var(--line-2); font-size: 15px; }
+.hm-done { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.hm-done span { font-size: 11.5px; padding: 2px 8px; border-radius: 99px; background: rgba(108, 182, 255, .12); color: var(--blue); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.hm-next { margin-left: auto; width: 26px; height: 26px; color: var(--muted); }
+.hm-fact { display: flex; gap: 10px; margin: 10px 0 0; font-size: 14px; line-height: 1.55; min-height: 66px; animation: tin .25s ease; }
+.hm-fact b { color: var(--accent); }
+.hm-otd { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line-2); }
+.hm-otd .hm-k { color: var(--yellow); }
+.hm-otd p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.hm-keys { margin-top: 12px; font-size: 11.5px; color: var(--dim); }
+kbd { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 5px; border: 1px solid var(--line-2); border-bottom-width: 2px; background: var(--bg-2); color: var(--text); font-size: 11px; font-weight: 600; line-height: 16px; text-align: center; }
+body.stats-mode #home { display: none !important; }
+
+/* confetti + slot machine */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 90; }
+dialog.spinning .row.end button:not([value="close"]) { opacity: .45; pointer-events: none; }
+.pk.slot img, .pk.slot .ph { filter: blur(.6px) saturate(1.2); }
+.pk.slot h3 { animation: none; }
+
+@media (max-width: 1150px) { .hm-grid { grid-template-columns: 1fr 1fr; } .hm-pick { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .hm-grid { grid-template-columns: 1fr; } .hm-cv { width: 96px; } }
+
+.warnbox { margin-top: 8px; font-size: 12.5px; color: var(--yellow); background: rgba(255, 189, 63, .1); border: 1px solid rgba(255, 189, 63, .3); border-radius: 9px; padding: 6px 9px; }
+.warnbox .gl { color: var(--yellow); border-bottom-color: var(--yellow); }
+.hm-pick.empty { display: block; }

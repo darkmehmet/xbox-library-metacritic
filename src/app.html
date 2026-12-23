@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-i18n="app.title"></title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="icons/icon32.png">
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/library.css">
+  <link rel="stylesheet" href="styles/dialogs.css">
+  <link rel="stylesheet" href="styles/stats.css">
+  <link rel="stylesheet" href="styles/details.css">
+  <link rel="stylesheet" href="styles/home.css">
+  <link rel="stylesheet" href="styles/overrides.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <img class="logo" src="icons/logo.svg" alt="" aria-hidden="true">
+      <div>
+        <h1 data-i18n="app.title"></h1>
+        <p class="sub"><span id="account"><span data-i18n="account.disconnected"></span></span></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btnFetch" class="btn primary" data-i18n-title="library.refreshScoresTitle">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" /></svg><span data-i18n="library.refreshScores"></span></button>
+      <button id="btnXbox" class="btn" data-i18n-title="library.refreshXboxTitle">
+        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="11" rx="5"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg><span data-i18n="library.refreshXbox"></span></button>
+      <button id="btnStop" data-i18n-title="common.stop" class="btn ghost hidden"><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg><span data-i18n="common.stop"></span></button>
+      <div class="seg lang" id="langSeg" role="group" data-i18n-title="settings.language">
+        <button data-lang="en" lang="en" data-i18n-title="language.en" data-i18n="language.enShort"></button><button data-lang="tr" lang="tr" data-i18n-title="language.tr" data-i18n="language.trShort"></button><button data-lang="zh-CN" lang="zh-CN" data-i18n-title="language.zh-CN" data-i18n="language.zh-CNShort"></button>
+      </div>
+      <div class="more">
+        <button id="btnMore" class="btn icon ghost" data-i18n-title="menu.more"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
+        <div id="moreMenu" class="menu hidden">
+          <button id="btnPrefs" data-i18n="menu.settings"></button>
+          <button id="btnSettings" data-i18n="menu.connect"></button>
+          <hr>
+          <button id="btnCsv" data-i18n="menu.csv"></button>
+          <button id="btnBackup" data-i18n="menu.backup"></button>
+          <button id="btnRestore" data-i18n="menu.restore"></button>
+          <hr>
+          <button id="btnClear" data-i18n="menu.clear"></button>
+          <button id="btnReset" class="danger" data-i18n="menu.reset"></button>
+        </div>
+        <input type="file" id="restoreFile" accept="application/json,.json" class="hidden">
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div id="progressWrap" class="progress hidden"><div id="progressBar"></div><span id="progressText"></span></div>
+    <p id="ctrlMsg" role="status" class="msg"></p>
+
+    <section id="setup" class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="xbox" data-i18n="setup.account"></button>
+        <button class="tab" data-tab="manual" data-i18n="setup.paste"></button>
+      </div>
+      <div class="tabpane" data-pane="xbox">
+        <ol class="steps">
+          <li data-i18n-html="setup.openXbox"></li>
+          <li data-i18n-html="setup.signIn"></li>
+          <li data-i18n="setup.detect"></li>
+        </ol>
+        <div class="row">
+          <button id="btnConnect" class="btn primary" data-i18n="setup.connect"></button>
+        </div>
+        <p class="hint" data-i18n="setup.privacy"></p>
+      </div>
+      <div class="tabpane hidden" data-pane="manual">
+        <p class="hint" data-i18n="setup.pasteHelp"></p>
+        <textarea id="manualList" data-i18n-title="setup.manualTitle" rows="7" data-i18n-placeholder="setup.manualExample"></textarea>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="manualAppend"> <span data-i18n="setup.append"></span></label>
+          <button id="btnManual" class="btn primary" data-i18n="setup.load"></button>
+        </div>
+      </div>
+      <p id="setupMsg" role="status" class="msg"></p>
+    </section>
+
+    <section id="home" class="home hidden"></section>
+
+    <section class="stats-row" id="statCards">
+      <div class="stat"><span class="k" data-i18n="overview.games"></span><b id="stGames">–</b><span class="s" id="stGamesSub"></span></div>
+      <div class="stat accent"><span class="k" data-i18n="overview.playtime"></span><b id="stPlay">–</b><span class="s" id="stPlaySub"></span></div>
+      <button class="stat clickable" data-view="played"><span class="k" data-i18n="overview.played"></span><b id="stPlayed">–</b><span class="s" id="stPlayedSub"></span></button>
+      <button class="stat clickable" data-view="unplayed"><span class="k" data-i18n="overview.unplayed"></span><b id="stUnplayed">–</b><span class="s" id="stUnplayedSub"></span></button>
+      <button class="stat clickable heart" data-view="later"><span class="k" data-i18n="overview.later"></span><b id="stLater">–</b><span class="s" data-i18n="overview.openList"></span></button>
+    </section>
+
+    <section class="bar">
+      <nav id="views" class="seg">
+        <button data-view="all" id="vAll"><span data-i18n="views.all"></span></button>
+        <button data-view="played" id="vPlayed"><span data-i18n="overview.played"></span></button>
+        <button data-view="unplayed" id="vUnplayed"><span data-i18n="overview.unplayed"></span></button>
+        <button data-view="later" id="vLater"><span data-i18n="views.later"></span></button>
+        <button data-view="stats" id="vStats"><svg viewBox="0 0 24 24" style="width:14px;height:14px"><path d="M5 19V11m7 8V5m7 14v-6"/></svg><span data-i18n="views.stats"></span></button>
+      </nav>
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="q" type="search" data-i18n-placeholder="filters.search">
+      </div>
+      <button id="btnPick" class="btn" data-i18n-title="pick.tooltip"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg><span data-i18n="pick.title"></span></button>
+      <span class="spacer"></span>
+      <label class="sortsel"><span data-i18n="sort.label"></span>
+        <select id="sortSel">
+          <option value="user" data-i18n="sort.user"></option>
+          <option value="meta" data-i18n="sort.meta"></option>
+          <option value="mine_rating" data-i18n="sort.rating"></option>
+          <option value="userCount" data-i18n="sort.votes"></option>
+          <option value="hltb" data-i18n="sort.length"></option>
+          <option value="year" data-i18n="sort.year"></option>
+          <option value="mine" data-i18n="sort.playtime"></option>
+          <option value="lastPlayed" data-i18n="sort.lastPlayed"></option>
+          <option value="acquired" data-i18n="sort.acquired"></option>
+          <option value="name" data-i18n="sort.title"></option>
+        </select>
+        <button id="sortDir" class="btn icon ghost" data-i18n-title="sort.direction"><svg viewBox="0 0 24 24"><path d="M8 5v14m0 0-3-3m3 3 3-3M16 19V5m0 0-3 3m3-3 3 3"/></svg></button>
+      </label>
+      <div class="seg icons" id="layout">
+        <button data-layout="list" data-i18n-title="views.list"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+        <button data-layout="grid" data-i18n-title="views.grid"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+      </div>
+    </section>
+
+    <section class="filters">
+      <select id="device" data-i18n-title="filters.device">
+        <option value="" data-i18n="filters.allDevices"></option>
+        <option value="XboxSeries" data-i18n="device.XboxSeries"></option>
+        <option value="XboxOne" data-i18n="device.XboxOne"></option>
+        <option value="PC" data-i18n="device.PC"></option>
+        <option value="Xbox360" data-i18n="device.Xbox360"></option>
+      </select>
+      <select id="ownership" data-i18n-title="filters.ownership">
+        <option value="" data-i18n="filters.anyOwnership"></option>
+        <option value="owned" data-i18n="filters.owned"></option>
+        <option value="notowned" data-i18n="filters.notOwned"></option>
+      </select>
+      <select id="genre" data-i18n-title="filters.genre">
+        <option value="" data-i18n="filters.allGenres"></option>
+      </select>
+      <select id="minUser" data-i18n-title="filters.score">
+        <option value="0" data-i18n="filters.anyScore"></option>
+        <option value="6" data-i18n="filters.score6"></option>
+        <option value="7" data-i18n="filters.score7"></option>
+        <option value="8" data-i18n="filters.score8"></option>
+        <option value="9" data-i18n="filters.score9"></option>
+      </select>
+      <label class="chip"><input type="checkbox" id="min100"><span data-i18n="filters.minVotes"></span></label>
+      <label class="chip"><input type="checkbox" id="hideNoScore"><span data-i18n="filters.hasScore"></span></label>
+      <label class="chip"><input type="checkbox" id="gpOnly"><span data-i18n="device.gamePass"></span></label>
+      <label class="chip"><input type="checkbox" id="hideApps" checked><span data-i18n="filters.hideApps"></span></label>
+      <select id="minHours" data-i18n-title="filters.length">
+        <option value="0" data-i18n="filters.anyLength"></option>
+        <option value="10" data-i18n="filters.hours10"></option>
+        <option value="20" data-i18n="filters.hours20"></option>
+        <option value="40" data-i18n="filters.hours40"></option>
+        <option value="60" data-i18n="filters.hours60"></option>
+        <option value="100" data-i18n="filters.hours100"></option>
+      </select>
+      <label class="chip num"><span data-i18n="filters.atMost"></span> <input id="maxHours" type="number" min="0" step="5" value="0"> <span data-i18n="unit.hours"></span></label>
+      <button id="btnResetFilters" class="btn ghost sm hidden" data-i18n="filters.clear"></button>
+      <span class="spacer"></span>
+      <span id="stats" class="stats"></span>
+    </section>
+
+    <main id="listView" class="panel tablewrap">
+      <table id="tbl">
+        <thead>
+          <tr>
+            <th class="c-img"></th>
+            <th data-sort="name" data-i18n="columns.game"></th>
+            <th data-sort="user" class="num" data-i18n="columns.users"></th>
+            <th data-sort="userCount" class="num" data-i18n="columns.votes"></th>
+            <th data-sort="meta" data-i18n="sort.meta" class="num"></th>
+            <th data-sort="year" class="num" data-i18n="columns.year"></th>
+            <th data-sort="hltb" class="num" data-i18n-title="columns.lengthTitle" data-i18n-html="columns.length"></th>
+            <th data-sort="mine" class="num" data-i18n="columns.mine"></th>
+            <th class="c-act"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </main>
+    <main id="gridView" class="grid hidden"></main>
+    <main id="statsView" class="hidden"></main>
+    <p id="empty" class="empty hidden"></p>
+
+    <footer class="foot">
+      <span id="syncInfo"></span><br>
+      <span data-i18n="footer.sources"></span><br>
+      <span class="muted" data-i18n="footer.disclaimer"></span>
+    </footer>
+  </div>
+
+  <!-- game detail panel -->
+  <div id="drawerBg" class="drawer-bg hidden"></div>
+  <aside id="drawer" class="drawer hidden" inert></aside>
+  <div id="toasts" aria-live="polite" class="toasts"></div>
+
+  <div id="rowMenu" class="menu floating hidden" role="menu"></div>
+  <div id="tip" class="tip hidden"></div>
+
+  <dialog id="fixDlg">
+    <form method="dialog">
+      <h3 data-i18n="match.fix"></h3>
+      <p class="hint" id="fixName"></p>
+      <input id="fixInput" type="text" data-i18n-placeholder="match.example">
+      <div class="row end">
+        <button value="auto" class="btn ghost" data-i18n="match.automatic"></button>
+        <span class="spacer"></span>
+        <button value="cancel" class="btn ghost" data-i18n="common.cancel"></button>
+        <button value="save" class="btn primary" data-i18n="common.save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="prefsDlg">
+    <form method="dialog">
+      <h3 data-i18n="menu.settings"></h3>
+      <label class="switch"><input type="checkbox" id="setRule"><span></span> <em data-i18n="settings.ignoreBriefSessions"></em></label>
+      <div class="rule" id="ruleBox">
+        <span data-i18n="settings.minimumTime"></span>
+        <input id="setHours" data-i18n-title="settings.minHours" type="number" min="0" step="0.5"> <span data-i18n-html="settings.orProgress"></span>
+        <input id="setPct" data-i18n-title="settings.minProgress" type="number" min="0" max="100" step="1"> <span data-i18n="settings.achievements"></span>
+      </div>
+      <p class="hint" data-i18n="settings.playedHelp"></p>
+      <div class="pref-row">
+        <label for="setLang" data-i18n="settings.language"></label>
+        <select id="setLang"><option value="en" lang="en" data-i18n="language.en"></option><option value="tr" lang="tr" data-i18n="language.tr"></option><option value="zh-CN" lang="zh-CN" data-i18n="language.zh-CN"></option></select>
+      </div>
+      <div class="pref-row" id="hiddenRow">
+        <span id="hiddenText"></span>
+        <button type="button" id="btnUnhide" class="btn ghost sm" data-i18n="settings.unhide"></button>
+      </div>
+      <div class="row end">
+        <span class="spacer"></span>
+        <button value="cancel" class="btn ghost" data-i18n="common.cancel"></button>
+        <button value="save" class="btn primary" data-i18n="common.save"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="askDlg">
+    <form method="dialog">
+      <h3 id="askTitle"></h3>
+      <p id="askText" class="asktext"></p>
+      <div class="row end">
+        <span class="spacer"></span>
+        <button value="cancel" class="btn ghost" data-i18n="common.cancel"></button>
+        <button value="ok" id="askOk" class="btn primary"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="pickDlg" class="pick">
+    <form method="dialog">
+      <div class="seg pscope" id="pickScope">
+        <button type="button" data-scope="all" data-i18n="pick.unplayed"></button>
+        <button type="button" data-scope="later" data-i18n-html="pick.later"></button>
+      </div>
+      <div class="moods" id="moods">
+        <button type="button" data-mood="any" data-i18n="pick.any"></button>
+        <button type="button" data-mood="short" data-i18n="pick.short"></button>
+        <button type="button" data-mood="long" data-i18n="pick.long"></button>
+        <button type="button" data-mood="gem" data-i18n="pick.gem"></button>
+        <button type="button" data-mood="classic" data-i18n="pick.classic"></button>
+      </div>
+      <div id="pickBody"></div>
+      <div class="row end">
+        <button value="close" class="btn ghost" data-i18n="common.close"></button>
+        <span class="spacer"></span>
+        <button value="detail" class="btn ghost" data-i18n="common.details"></button>
+        <button value="later" id="pickLater" class="btn"></button>
+        <button value="again" class="btn primary" data-i18n="pick.again"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app/main.js"></script>
+</body>
+</html>

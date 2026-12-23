@@ -1,0 +1,60 @@
+name: Test and release
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.event.deleted != true
+    runs-on: ubuntu-latest
+    outputs:
+      asset: ${{ steps.version.outputs.asset }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm test
+      - run: npm run build
+      - name: Verify release tag
+        if: github.ref_type == 'tag'
+        id: version
+        run: |
+          version=$(jq -r .version src/manifest.json)
+          package_version=$(jq -r .version package.json)
+          if [[ "$GITHUB_REF_NAME" != "v$version" || "$package_version" != "$version" ]]; then
+            echo "::error::Version mismatch: tag=$GITHUB_REF_NAME, src/manifest.json=$version, package.json=$package_version"
+            exit 1
+          fi
+          echo "asset=$(jq -r .name package.json)-$version.zip" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: github.ref_type == 'tag'
+        with:
+          path: dist/${{ steps.version.outputs.asset }}
+          archive: false
+          if-no-files-found: error
+
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.test.outputs.asset }}
+          skip-decompress: true
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ASSET: ${{ needs.test.outputs.asset }}
+        run: gh release create "$GITHUB_REF_NAME" "$ASSET" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes

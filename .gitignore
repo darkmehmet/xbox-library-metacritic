@@ -1,6 +1,7 @@
 # Chrome writes this when an unpacked extension is loaded
 _metadata/
 *.zip
+/dist/
 node_modules/
 .DS_Store
 Thumbs.db

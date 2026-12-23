@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.5.0
+- **Simplified Chinese** joins English and Turkish, with a [Chinese installation and usage guide](README.zh-CN.md). Xbox titles and covers follow the selected language when available. Search by the original title or a cached translation.
+- Metacritic genres, filters and CSV exports follow the interface language. Changing languages keeps your scores, notes and playtime.
+- Closing game details returns keyboard focus to the original entry, or to the current view if the entry was replaced.
+- **Installation:** download `xbox-library-metacritic-3.5.0.zip` from the release, extract it and load the folder containing `manifest.json`. For a source checkout, load `src/`. Back up your library before changing the installation path, since Chrome may assign a new extension ID.
+
 ## 3.4.0
 - **What should I play?** no longer depends on the open tab. It suggests from **all your unplayed games** by default, or only from **your play-later list** with the new switch at the top. Games on the play-later list come up a bit more often. Before, opening it on the Play later tab (which the app remembers) meant it only ever suggested games from that list.
 - Possibly wrong Metacritic matches (≈) come up less often in suggestions and the game of the day, show a warning in the picker, and are left out of the "Your next game" lists on the Stats page.

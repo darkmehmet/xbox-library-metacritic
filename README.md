@@ -9,18 +9,18 @@
 
 <p align="center">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-2fd16b?logo=googlechrome&logoColor=white">
-  <img alt="No build step" src="https://img.shields.io/badge/build-none-2fd16b">
-  <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20TR-2fd16b">
+  <img alt="No build required" src="https://img.shields.io/badge/build-optional-2fd16b">
+  <img alt="Languages" src="https://img.shields.io/badge/languages-EN%20%7C%20TR%20%7C%20简体中文-2fd16b">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2fd16b">
 </p>
 
 <p align="center">
-  <a href="https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.4.0.zip"><img alt="Download v3.4.0" src="https://img.shields.io/badge/Download-v3.4.0%20(ZIP)-22b45a?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+  <a href="https://github.com/darkmehmet/xbox-library-metacritic/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/Download-Latest%20release-22b45a?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
 </p>
 
-<p align="center"><sub><a href="#installation">How to install</a> · <a href="https://github.com/darkmehmet/xbox-library-metacritic/releases/tag/v3.4.0">Release notes</a></sub></p>
+<p align="center"><sub><a href="#installation">How to install</a> · <a href="https://github.com/darkmehmet/xbox-library-metacritic/releases">Release notes</a></sub></p>
 
-<p align="center"><i>Türkçe için: <a href="README.tr.md">README.tr.md</a></i></p>
+<p align="center"><b>English</b> · <a href="README.tr.md">Türkçe</a> · <a href="README.zh-CN.md">简体中文</a></p>
 
 ![Overview](docs/screenshots/overview.png)
 
@@ -92,7 +92,7 @@ The page also has:
 - the last 24 months, genres, purchases vs Game Pass, devices and series.
 
 ### ✨ And more
-- **English and Turkish**, switchable at any time.
+- **English, Turkish and Simplified Chinese**, switchable at any time. Xbox game titles and covers follow the selected language when available. Search by the original title or any cached translation.
 - Opens in its own app-like window. On Windows, a script creates a desktop / Start menu shortcut.
 - **Backup and restore** your marks, ratings and notes to a JSON file. Your Xbox token is never included.
 - CSV export.
@@ -105,12 +105,12 @@ The page also has:
 
 The extension isn't on the Chrome Web Store, so you load it unpacked:
 
-1. **[Download v3.4.0 (ZIP)](https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.4.0.zip)** and unzip it. You get a folder named `xbox-library-metacritic-3.4.0`. You can also `git clone` the repository.
+1. Open the **[latest release](https://github.com/darkmehmet/xbox-library-metacritic/releases/latest)**, download `xbox-library-metacritic-<version>.zip` under **Assets** (or **Source code (zip)** if there is no packaged ZIP) and extract it into a dedicated folder.
 2. Open `chrome://extensions` in Chrome (Edge, Brave and other Chromium browsers work too) and turn on **Developer mode**.
-3. Click **Load unpacked** and select the unzipped folder (the one that contains `manifest.json`).
-4. Click the extension's toolbar icon. The app opens in its own window, in English; switch to Turkish with **EN / TR** at the top.
+3. Click **Load unpacked** and select the folder containing `manifest.json`. For a packaged ZIP, this is the extracted folder. For source code, look in `src/` or, for older releases, the repository root.
+4. Click the extension's toolbar icon. The app opens in English. Choose **EN / TR / 中文** at the top or change the language in Settings. Your choice is saved.
 
-**Updating:** replace the folder's contents (keep the same folder path) and press ⟳ on the extension card in `chrome://extensions`. Don't remove the extension, because that deletes its local data. Use **⋯ → Download backup** first if you're unsure.
+**Updating:** keep the same installation folder and press ⟳ on the extension card in `chrome://extensions`. Changing the path of an unpacked extension can change its ID. If you previously loaded the repository root, use **⋯ → Download backup** before updating, load `src/`, then use **Restore from backup** and reconnect to Xbox. Keep the old extension until you have checked your data.
 
 ## Connecting your Xbox account
 
@@ -120,9 +120,11 @@ The extension isn't on the Chrome Web Store, so you load it unpacked:
 
 The first run takes a while for a big library. Metacritic is quick, but HowLongToBeat is queried about once a second to respect its rate limit. After that, everything comes from the local cache: scores refresh every 14 days and lengths every 30 days.
 
-Don't want to connect an account? Use **Paste a list** and type game titles, one per line.
+Don't want to connect an account? Use **Paste a list** and type game titles, one per line. Pasted titles stay as entered.
 
-**Desktop shortcut (Windows):** double-click `Create-Desktop-Shortcut.bat`. It finds the Chrome profile you loaded the extension in and creates an *Xbox Library* shortcut that opens the app in its own window.
+The first time you switch languages, Xbox titles and covers load in the background. If your session has expired, use **Refresh from Xbox** for games from your play history. Missing translations fall back to the original title or cover. Scores, playtime, notes and matches are shared across languages.
+
+**Desktop shortcut (Windows):** in a source checkout, double-click `scripts/Create-Desktop-Shortcut.bat`. It looks for the Chrome profile using `src/` and creates an *Xbox Library* shortcut. If you loaded a different folder, enter the extension ID from `chrome://extensions` when prompted.
 
 ## How it works
 
@@ -135,7 +137,7 @@ Don't want to connect an account? Use **Paste a list** and type game titles, one
 | Lengths | `howlongtobeat.com` |
 
 - `content.js` runs on `play.xbox.com` / `www.xbox.com`. It reads the Xbox Live token that the site already keeps in its own storage and saves it to the extension's local storage.
-- `rules.json` (declarativeNetRequest) sets the `Origin` / `Referer` headers these endpoints expect.
+- `rules/headers.json` (declarativeNetRequest) sets the `Origin` / `Referer` headers these endpoints expect.
 - Metacritic lookups run five at a time. HowLongToBeat requests go through one spaced-out queue that pauses automatically when the site says "too many requests".
 - Title matching across the three services is fuzzy:
   - edition and platform suffixes are stripped;
@@ -159,7 +161,7 @@ Don't want to connect an account? Use **Paste a list** and type game titles, one
 ## FAQ
 
 **Is it safe to use my Xbox session like this?**
-The extension only reads your own data, with the same requests the Xbox website makes when you're signed in. The token never leaves your browser. Still, this is an unofficial tool: read the code (it's small and has no build step) and use it at your own risk.
+The extension only reads your own data, with the same requests the Xbox website makes when you're signed in. The token never leaves your browser. Still, this is an unofficial tool: read the code (it's small and runs directly from source) and use it at your own risk.
 
 **Why is a game matched to the wrong Metacritic page?**
 Store titles are sometimes generic ("Call of Duty®") or carry edition names. Use **⋯ → Fix the Metacritic match** and paste the right URL. The fix is remembered.
@@ -178,20 +180,22 @@ None of these services offers a public API for this data. The extension reads th
 
 ## Development
 
-There's no build step: the extension is plain HTML, CSS and JavaScript.
+Load `src/` directly for development. To package the extension, run `npm run build` with Node 18 or newer. No `npm install` is needed. Packaging uses the system `tar.exe` on Windows or `zip` on macOS and Linux.
+
+The command checks the extension resources and creates `dist/xbox-library-metacritic-<version>/` for **Load unpacked** and a matching `.zip` for distribution, with `manifest.json` at the archive root. The version comes from `manifest.json`. Rebuilding replaces only that version's folder and ZIP.
 
 ```
-app.html / app.css    UI
-app.js                state, data fetching, list/grid, details panel, dialogs
-home.js               the home strip (game of the day, monthly goal, facts)
-stats.js              the Stats page
-lib.js                pure helpers (title cleaning, fuzzy matching, API parsing), also loadable in Node
-i18n.js               language switching
-background.js         opens the app in its own window
-content.js            reads the Xbox session token on xbox.com
-rules.json            request headers for the APIs
-_locales/             extension name and description (en, tr)
-tests/                unit tests for lib.js
+src/                  unpacked extension (manifest.json, app.html, background.js, content.js)
+  app/                main.js entry point, pages, controls and dialogs
+  styles/             page styles, shared controls and responsive overrides
+  core/               storage, state, HTTP and localization
+  api/                Xbox, Metacritic and HowLongToBeat requests and parsers
+  services/           game library, matching, sync, translations, backup and CSV export
+  rules/              network request headers
+  _locales/           extension metadata and UI translations for en, tr, zh_CN
+  icons/              extension icons
+scripts/              packaging and Windows shortcut tools
+tests/                Node tests by module
 ```
 
 Run the tests with Node 18 or newer:
@@ -200,7 +204,9 @@ Run the tests with Node 18 or newer:
 npm test        # or: node --test
 ```
 
-**Translations:** static text in `app.html` is English, with the Turkish version in `data-tr`, `data-tr-title` and `data-tr-ph` attributes. Dynamic text uses `L("türkçe", "english")`. Adding a third language would mean turning `L()` into a key-based dictionary, and pull requests for that are welcome.
+**Releases:** GitHub Actions runs `npm test` and `npm run build` on branch pushes and pull requests. To publish, update `version` in both `src/manifest.json` and `package.json`, commit the changes, then tag that commit and push the tag (for example, `git tag v3.5.1` and `git push origin v3.5.1`). The tag must be `vX.Y.Z` and match both versions. Once the checks pass, GitHub creates a release with generated notes and the installable ZIP.
+
+**Translations:** edit the same key in each `src/_locales/*/ui.json`. HTML uses `data-i18n`, `data-i18n-title` and `data-i18n-placeholder`; reserve `data-i18n-html` for bundled markup. Dynamic text uses `L("key", value, ...)`; `{0}`, `{1}`, etc. refer to the supplied values and can be reordered. Missing keys fall back to English.
 
 Issues and pull requests are welcome. Please include a screenshot for UI changes and keep the extension dependency-free.
 

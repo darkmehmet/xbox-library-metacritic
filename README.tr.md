@@ -2,10 +2,10 @@
 
 # Xbox Kütüphanem
 
-*[English: README.md](README.md)*
+[English](README.md) · **Türkçe** · [简体中文](README.zh-CN.md)
 
 <p align="center">
-  <a href="https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.4.0.zip"><img alt="İndir v3.4.0" src="https://img.shields.io/badge/%C4%B0ndir-v3.4.0%20(ZIP)-22b45a?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+  <a href="https://github.com/darkmehmet/xbox-library-metacritic/releases/latest"><img alt="Son sürümü indir" src="https://img.shields.io/badge/%C4%B0ndir-Son%20s%C3%BCr%C3%BCm-22b45a?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
 </p>
 
 Bu Chrome eklentisi **Xbox kütüphanenizi** getirir: satın aldığınız her oyunu ve oynadığınız Game Pass ile ücretsiz oyunları. Her oyuna **Metacritic kullanıcı puanını ve Metascore'u**, **HowLongToBeat sürelerini** ve **kendi oynama sürenizle başarımlarınızı** ekler. Kütüphaneyi bunlara göre sıralayıp süzebilir, inceleyebilirsiniz. Ayrıca ne tür bir oyuncu olduğunuzu eğlenceli şekilde analiz eden bir **İstatistikler** sayfası var.
@@ -17,13 +17,13 @@ Her şey tarayıcınızda çalışır. Sunucu, ek hesap ya da API anahtarı gere
 <sub>Ekran görüntüleri 464 oyunluk gerçek bir kütüphaneden alındı. Burada kapak resimleri yerine renkli yer tutucular var; uygulamada gerçek Xbox kapakları görünür.</sub>
 
 ## Kurulum
-1. **[v3.4.0 sürümünü indirin (ZIP)](https://github.com/darkmehmet/xbox-library-metacritic/archive/refs/tags/v3.4.0.zip)** ve zip dosyasını açın. İçinden `xbox-library-metacritic-3.4.0` adlı bir klasör çıkar.
+1. **[Son sürüm](https://github.com/darkmehmet/xbox-library-metacritic/releases/latest)** sayfasında **Assets** bölümünden `xbox-library-metacritic-<sürüm>.zip` dosyasını indirin. Hazır paket yoksa **Source code (zip)** seçeneğini kullanın. ZIP dosyasını ayrı bir klasöre çıkarın.
 2. Chrome'da `chrome://extensions` sayfasını açın ve sağ üstten **Geliştirici modu**nu açın.
-3. **Paketlenmemiş öğe yükle** düğmesine basın ve zip'ten çıkan klasörü (içinde `manifest.json` olan) seçin.
+3. **Paketlenmemiş öğe yükle** düğmesine basın ve `manifest.json` dosyasını içeren klasörü seçin. Hazır pakette bu dosya arşivden çıkan klasördedir. Kaynak kodda `src/` klasörüne, eski sürümlerde ise ana klasöre bakın.
 4. Araç çubuğundaki eklenti simgesine tıklayın. Uygulama kendi penceresinde açılır.
-5. Uygulama İngilizce açılır. Sağ üstteki **EN / TR** düğmesiyle Türkçeye geçebilirsiniz; seçiminiz hatırlanır.
+5. Uygulama İngilizce açılır. Sağ üstteki **EN / TR / 中文** düğmeleriyle veya Ayarlar'dan İngilizce, Türkçe ya da Basitleştirilmiş Çince seçebilirsiniz. Seçiminiz hatırlanır.
 
-**Güncelleme:** Yeni sürümü aynı klasöre koyun, sonra `chrome://extensions` sayfasında eklentinin ⟳ düğmesine basın. Eklentiyi kaldırmayın; kaldırırsanız kayıtlı veriler silinir. Emin değilseniz önce ⋯ menüsünden yedek indirin.
+**Güncelleme:** Yeni sürümü aynı klasöre koyun, sonra `chrome://extensions` sayfasında eklentinin ⟳ düğmesine basın. Klasör değişirse eklenti kimliği de değişebilir. Daha önce depo kökünden yüklediyseniz güncellemeden önce ⋯ menüsünden bir yedek indirin, `src/` klasörünü yükleyin, yedeği geri yükleyin ve Xbox'a yeniden bağlanın. Verilerinizi kontrol edene kadar eski eklentiyi kaldırmayın.
 
 ## Xbox hesabını bağlama
 1. **Xbox ile bağlan** düğmesine basın. Yeni sekmede `play.xbox.com` açılır.
@@ -32,7 +32,9 @@ Her şey tarayıcınızda çalışır. Sunucu, ek hesap ya da API anahtarı gere
 
 İlk yükleme biraz sürer. Metacritic hızlıdır, ama HowLongToBeat'e sınırını aşmamak için yaklaşık saniyede bir istek gider. Xbox oturumu yaklaşık bir gün geçerlidir. Süresi dolunca **Xbox'tan yenile**'ye basmanız yeterli.
 
-Hesap bağlamak istemezseniz **Liste yapıştır** sekmesinden oyun adlarını alt alta yazabilirsiniz.
+Hesap bağlamak istemezseniz **Liste yapıştır** sekmesinden oyun adlarını alt alta yazabilirsiniz. Bu adlar yazdığınız gibi kalır.
+
+Dil değiştiğinde Xbox oyun adları ve kapakları seçtiğiniz dilde arka planda yüklenir. Çeviri yoksa özgün ad veya kapak gösterilir. Oturumunuz sona erdiyse oynama geçmişinizdeki oyunlar için **Xbox'tan yenile**'ye basın. Puanlar, süreler, notlar ve eşleşmeler tüm dillerde ortaktır.
 
 ## Neler var
 - **Ana ekran şeridi:** Listenin üstünde şunlar var:
@@ -73,7 +75,7 @@ Hesap bağlamak istemezseniz **Liste yapıştır** sekmesinden oyun adlarını a
 - **Kendi penceresinde açılır.** Pencerenin boyutu ve yeri hatırlanır.
 
 ### Masaüstü kısayolu (Windows)
-Eklenti klasöründeki `Create-Desktop-Shortcut.bat` dosyasına çift tıklayın. Betik, eklentiyi yüklediğiniz Chrome profilini kendisi bulur ve masaüstüne, Başlat menüsüne "Xbox Kütüphanem" kısayolu ekler. Windows uyarı gösterirse "Ek bilgi → Yine de çalıştır" deyin. Görev çubuğuna sabitlemek için uygulamayı kısayoldan açın ve görev çubuğundaki simgeye sağ tıklayıp "Görev çubuğuna sabitle"yi seçin.
+Kaynak kod klasöründe `scripts/Create-Desktop-Shortcut.bat` dosyasına çift tıklayın. Betik, `src/` klasöründen yüklediğiniz Chrome profilini bulur ve masaüstüne, Başlat menüsüne "Xbox Kütüphanem" kısayolu ekler. Başka bir klasörden yüklediyseniz istendiğinde `chrome://extensions` sayfasındaki eklenti kimliğini girin. Görev çubuğuna sabitlemek için uygulamayı kısayoldan açın ve görev çubuğundaki simgeye sağ tıklayıp "Görev çubuğuna sabitle"yi seçin.
 
 ## Ekran görüntüleri
 | | |
@@ -94,6 +96,8 @@ Bu proje gayriresmîdir. Microsoft, Xbox, Metacritic ya da HowLongToBeat ile bir
 Oyun adları üç farklı hizmette eşleştirildiği için arada yanlış eşleşme olabilir. Şüpheli eşleşmeler **≈** ile işaretlenir; örneğin mağazadaki yeni bir oyun 2005 öncesine ait bir Metacritic sayfasıyla eşleşmişse. Böyle bir durumda ⋯ → **Metacritic eşleşmesini düzelt** ile doğru sayfanın adresini yapıştırın.
 
 ## Geliştirme
-Derleme adımı yoktur; eklenti düz HTML, CSS ve JavaScript'ten oluşur. Testler Node 18 ve üstüyle `npm test` (ya da `node --test`) komutuyla çalışır. Dosya yapısı ve teknik ayrıntılar için [README.md](README.md) dosyasına bakın.
+Eklentiyi doğrudan kaynak klasöründen yükleyebilirsiniz. Node 18 veya daha yeni bir sürümle `npm test` testleri çalıştırır. `npm run build` kaynakları denetler ve `manifest.json` içindeki sürüm numarasıyla `dist/` altında yüklenebilir bir klasör ve dağıtım için bir ZIP dosyası oluşturur. `npm install` gerekmez. Paketleme için Windows'ta sistemin `tar.exe` aracı, macOS ve Linux'ta `zip` kullanılır. Ayrıntılar için [README.md](README.md) dosyasına bakın.
+
+**Sürüm yayımlama:** GitHub Actions, dallara gönderilen değişikliklerde ve çekme isteklerinde `npm test` ve `npm run build` komutlarını çalıştırır. Yeni bir sürüm için `src/manifest.json` ve `package.json` dosyalarındaki `version` değerlerini güncelleyin, değişiklikleri kaydedin ve ilgili commit'i etiketleyip etiketi gönderin (örneğin `git tag v3.5.1` ve `git push origin v3.5.1`). `vX.Y.Z` biçimindeki etiket her iki dosyadaki sürümle eşleşmelidir. Kontroller geçince GitHub, otomatik oluşturulan sürüm notları ve kuruluma hazır ZIP dosyasıyla birlikte sürümü yayımlar.
 
 Lisans: [MIT](LICENSE)

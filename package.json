@@ -1,10 +1,12 @@
 {
   "name": "xbox-library-metacritic",
-  "version": "3.4.0",
+  "version": "3.5.0",
   "private": true,
+  "type": "module",
   "description": "Chrome extension: your Xbox library with Metacritic scores, HowLongToBeat lengths, playtime and fun stats.",
   "license": "MIT",
   "scripts": {
+    "build": "node --experimental-vm-modules scripts/build.js",
     "test": "node --test"
   }
 }
